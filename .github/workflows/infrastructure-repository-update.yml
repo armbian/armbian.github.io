@@ -355,8 +355,8 @@ jobs:
           # Copy example.deb to all subfolders for debs
           for RELEASE in "${ALL_RELEASES[@]}"; do
             echo "Copying example.deb for debs/$RELEASE and subfolders" | tee -a $GITHUB_STEP_SUMMARY
-            mkdir -p "${{ env.STORAGE_PATH }}/debs/extra/$RELEASE-utils"
-            mkdir -p "${{ env.STORAGE_PATH }}/debs/extra/$RELEASE-desktop"
+            sudo mkdir -p "${{ env.STORAGE_PATH }}/debs/extra/$RELEASE-utils"
+            sudo mkdir -p "${{ env.STORAGE_PATH }}/debs/extra/$RELEASE-desktop"
             sudo cp build/tools/repository/example.deb "${{ env.STORAGE_PATH }}/debs/extra/$RELEASE-utils/"
             sudo cp build/tools/repository/example.deb "${{ env.STORAGE_PATH }}/debs/extra/$RELEASE-desktop/"
           done
@@ -364,8 +364,8 @@ jobs:
           # Copy example.deb to all subfolders for debs-beta
           for RELEASE in "${ALL_RELEASES[@]}"; do
             echo "Copying example.deb for debs-beta/$RELEASE and subfolders" | tee -a $GITHUB_STEP_SUMMARY
-            mkdir -p "${{ env.STORAGE_PATH }}/debs-beta/extra/$RELEASE-utils"
-            mkdir -p "${{ env.STORAGE_PATH }}/debs-beta/extra/$RELEASE-desktop"
+            sudo mkdir -p "${{ env.STORAGE_PATH }}/debs-beta/extra/$RELEASE-utils"
+            sudo mkdir -p "${{ env.STORAGE_PATH }}/debs-beta/extra/$RELEASE-desktop"
             sudo cp build/tools/repository/example.deb "${{ env.STORAGE_PATH }}/debs-beta/extra/$RELEASE-utils/"
             sudo cp build/tools/repository/example.deb "${{ env.STORAGE_PATH }}/debs-beta/extra/$RELEASE-desktop/"
           done
