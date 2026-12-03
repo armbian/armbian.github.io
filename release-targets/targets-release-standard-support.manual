@@ -83,10 +83,72 @@ desktop-stable-ubuntu-gnome-uefi:
     BUILD_MINIMAL: "no"
     BUILD_DESKTOP: "yes"
     DESKTOP_ENVIRONMENT: "gnome"
-    DESKTOP_TIER: "mid"
+    DESKTOP_TIER: "full"
+    ROOTFS_TYPE: "btrfs"
+    BTRFS_COMPRESSION: "zstd"
+    BOOTSIZE: "2048"
+    CRYPTROOT_ENABLE: "yes"
+    CRYPTROOT_AUTOUNLOCK: "yes"
+    CRYPTROOT_SSH_UNLOCK: "no"
   items:
-    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,image-output-iso" }
-    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
+    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
+    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
+    - { BOARD: thinkpad-x13s, BRANCH: edge }
+    - { BOARD: radxa-dragon-q6a, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
+    - { BOARD: radxa-dragon-q8b, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
+    - { BOARD: radxa-nio-12l, BRANCH: edge, ENABLE_EXTENSIONS: "ufs" }
+    - { BOARD: radxa-rock-4d, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,ufs" }
+
+# Ubuntu COSMIC desktop - UEFI only
+desktop-stable-ubuntu-cosmic-uefi:
+  enabled: yes
+  configs: [ armbian-images ]
+  pipeline:
+    gha: *armbian-gha
+  build-image: "yes"
+  vars:
+    RELEASE: UBUNTU
+    BUILD_MINIMAL: "no"
+    BUILD_DESKTOP: "yes"
+    DESKTOP_ENVIRONMENT: "cosmic"
+    DESKTOP_TIER: "full"
+    ROOTFS_TYPE: "btrfs"
+    BTRFS_COMPRESSION: "zstd"
+    BOOTSIZE: "2048"
+    CRYPTROOT_ENABLE: "yes"
+    CRYPTROOT_AUTOUNLOCK: "yes"
+    CRYPTROOT_SSH_UNLOCK: "no"
+  items:
+    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
+    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
+    - { BOARD: thinkpad-x13s, BRANCH: edge }
+    - { BOARD: radxa-dragon-q6a, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
+    - { BOARD: radxa-dragon-q8b, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
+    - { BOARD: radxa-nio-12l, BRANCH: edge, ENABLE_EXTENSIONS: "ufs" }
+    - { BOARD: radxa-rock-4d, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,ufs" }
+
+# Debian trixie Cutefish desktop - UEFI only
+desktop-stable-debian-cutefish-uefi:
+  enabled: yes
+  configs: [ armbian-images ]
+  pipeline:
+    gha: *armbian-gha
+  build-image: "yes"
+  vars:
+    RELEASE: trixie
+    BUILD_MINIMAL: "no"
+    BUILD_DESKTOP: "yes"
+    DESKTOP_ENVIRONMENT: "cutefish"
+    DESKTOP_TIER: "full"
+    ROOTFS_TYPE: "btrfs"
+    BTRFS_COMPRESSION: "zstd"
+    BOOTSIZE: "2048"
+    CRYPTROOT_ENABLE: "yes"
+    CRYPTROOT_AUTOUNLOCK: "yes"
+    CRYPTROOT_SSH_UNLOCK: "no"
+  items:
+    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
+    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
     - { BOARD: thinkpad-x13s, BRANCH: edge }
     - { BOARD: radxa-dragon-q6a, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
     - { BOARD: radxa-dragon-q8b, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
@@ -105,10 +167,16 @@ desktop-stable-ubuntu-cinnamon-uefi:
     BUILD_MINIMAL: "no"
     BUILD_DESKTOP: "yes"
     DESKTOP_ENVIRONMENT: "cinnamon"
-    DESKTOP_TIER: "mid"
+    DESKTOP_TIER: "full"
+    ROOTFS_TYPE: "btrfs"
+    BTRFS_COMPRESSION: "zstd"
+    BOOTSIZE: "2048"
+    CRYPTROOT_ENABLE: "yes"
+    CRYPTROOT_AUTOUNLOCK: "yes"
+    CRYPTROOT_SSH_UNLOCK: "no"
   items:
-    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,image-output-iso" }
-    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
+    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
+    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
     - { BOARD: thinkpad-x13s, BRANCH: edge }
     - { BOARD: radxa-dragon-q6a, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
     - { BOARD: radxa-dragon-q8b, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
@@ -127,10 +195,16 @@ desktop-stable-ubuntu-kde-plasma-uefi:
     BUILD_MINIMAL: "no"
     BUILD_DESKTOP: "yes"
     DESKTOP_ENVIRONMENT: "kde-plasma"
-    DESKTOP_TIER: "mid"
+    DESKTOP_TIER: "full"
+    ROOTFS_TYPE: "btrfs"
+    BTRFS_COMPRESSION: "zstd"
+    BOOTSIZE: "2048"
+    CRYPTROOT_ENABLE: "yes"
+    CRYPTROOT_AUTOUNLOCK: "yes"
+    CRYPTROOT_SSH_UNLOCK: "no"
   items:
-    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,image-output-iso" }
-    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
+    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
+    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
 
 # Ubuntu MATE desktop - UEFI only
 desktop-stable-ubuntu-mate-uefi:
@@ -144,10 +218,16 @@ desktop-stable-ubuntu-mate-uefi:
     BUILD_MINIMAL: "no"
     BUILD_DESKTOP: "yes"
     DESKTOP_ENVIRONMENT: "mate"
-    DESKTOP_TIER: "mid"
+    DESKTOP_TIER: "full"
+    ROOTFS_TYPE: "btrfs"
+    BTRFS_COMPRESSION: "zstd"
+    BOOTSIZE: "2048"
+    CRYPTROOT_ENABLE: "yes"
+    CRYPTROOT_AUTOUNLOCK: "yes"
+    CRYPTROOT_SSH_UNLOCK: "no"
   items:
-    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,image-output-iso" }
-    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
+    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
+    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
 
 # Ubuntu Xfce desktop - UEFI only
 desktop-stable-ubuntu-xfce-uefi:
@@ -161,10 +241,16 @@ desktop-stable-ubuntu-xfce-uefi:
     BUILD_MINIMAL: "no"
     BUILD_DESKTOP: "yes"
     DESKTOP_ENVIRONMENT: "xfce"
-    DESKTOP_TIER: "mid"
+    DESKTOP_TIER: "full"
+    ROOTFS_TYPE: "btrfs"
+    BTRFS_COMPRESSION: "zstd"
+    BOOTSIZE: "2048"
+    CRYPTROOT_ENABLE: "yes"
+    CRYPTROOT_AUTOUNLOCK: "yes"
+    CRYPTROOT_SSH_UNLOCK: "no"
   items:
-    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,image-output-iso" }
-    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
+    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
+    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
 
 # Ubuntu i3 window-manager - UEFI only
 desktop-stable-ubuntu-i3-wm-uefi:
@@ -178,7 +264,13 @@ desktop-stable-ubuntu-i3-wm-uefi:
     BUILD_MINIMAL: "no"
     BUILD_DESKTOP: "yes"
     DESKTOP_ENVIRONMENT: "i3-wm"
-    DESKTOP_TIER: "mid"
+    DESKTOP_TIER: "full"
+    ROOTFS_TYPE: "btrfs"
+    BTRFS_COMPRESSION: "zstd"
+    BOOTSIZE: "2048"
+    CRYPTROOT_ENABLE: "yes"
+    CRYPTROOT_AUTOUNLOCK: "yes"
+    CRYPTROOT_SSH_UNLOCK: "no"
   items:
-    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,image-output-iso" }
-    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
+    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
+    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia" }
