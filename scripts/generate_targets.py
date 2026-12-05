@@ -821,7 +821,6 @@ armbian-gha: &armbian-gha
     by-name-and-arch:
       rootfs-armhf: [ "ubuntu-latest" ]
       rootfs-arm64: [ "self-hosted", "Linux", 'images', 'ARM64' ]
-      rootfs-amd64: [ "self-hosted", "Linux", "X64" ]
       rootfs-riscv64: [ "ubuntu-24.04-riscv" ]
       rootfs-loong64: [ "ubuntu-latest" ]
       image-armhf: [ "self-hosted", "Linux", 'images', 'X64' ]
