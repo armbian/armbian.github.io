@@ -28,6 +28,8 @@ IFS=$'\n\t'
 #   DRY_RUN=true
 #   INCLUDE_LIBC_DEV=true
 #   COPY_UBOOT=false
+#   COPY_BSP=true      # armbian-bsp-cli of each board in a selected pair
+#   EXTRA_PACKAGES='armbian-zsh ...'   # package names, all versions found
 # =============================================================================
 
 # Default URL for image-info.json
@@ -42,6 +44,8 @@ INCLUDE_LIBC_DEV="${INCLUDE_LIBC_DEV:-false}"
 DRY_RUN="${DRY_RUN:-false}"
 
 COPY_UBOOT="${COPY_UBOOT:-true}"
+COPY_BSP="${COPY_BSP:-false}"
+EXTRA_PACKAGES="${EXTRA_PACKAGES:-}"
 UBOOT_SELECT="${UBOOT_SELECT:-}"
 
 die() { echo "ERROR: $*" >&2; exit 1; }
@@ -113,6 +117,13 @@ JQ_UBOOT_TRIPLETS="$JQ_EXPAND"'
 '
 
 mapfile -t KERNEL_PAIRS < <(jq -r "$JQ_KERNEL_PAIRS" "$JSON_FILE" | sort -u)
+# BSP triplets: every board, with its linuxfamily for the selection
+JQ_BSP_TRIPLETS="$JQ_EXPAND"'
+  | map([.board, .branch, .linuxfamily] | @tsv)
+  | .[]
+'
+
+mapfile -t BSP_TRIPLETS < <(jq -r "$JQ_BSP_TRIPLETS" "$JSON_FILE" | sort -u)
 mapfile -t UBOOT_TRIPLETS < <(jq -r "$JQ_UBOOT_TRIPLETS" "$JSON_FILE" | sort -u)
 
 [[ ${#KERNEL_PAIRS[@]} -gt 0 ]] || die "No kernel pairs found"
@@ -241,6 +252,8 @@ echo "DST_DIR:      $DST_DIR"
 echo "SELECT:       ${SELECT:-<all>}"
 echo "COPY_UBOOT:   $COPY_UBOOT"
 echo "UBOOT_SELECT: ${UBOOT_SELECT:-<from kernels>}"
+echo "COPY_BSP:     $COPY_BSP"
+echo "EXTRA:        ${EXTRA_PACKAGES:-<none>}"
 echo "DRY_RUN:      $DRY_RUN"
 echo
 
@@ -282,6 +295,31 @@ if [[ "$COPY_UBOOT" == "true" ]]; then
     echo "-- board=$board branch=$br --"
     copy_recursive "linux-u-boot-${board}-${br}_*.deb" \
       && copied=$((copied+1)) || missing=$((missing+1))
+  done
+  echo
+fi
+
+# BSP: the board packages of the selected kernel pairs
+if [[ "$COPY_BSP" == "true" ]]; then
+  echo "== BSP packages =="
+
+  for line in "${BSP_TRIPLETS[@]}"; do
+    IFS=$'\t' read -r board br fam <<< "$line"
+
+    pair_selected "$fam" "$br" || continue
+
+    copy_flat "$SRC_DIR/armbian-bsp-cli-${board}-${br}_*.deb" \
+      && copied=$((copied+1)) || missing=$((missing+1))
+  done
+  echo
+fi
+
+# Extra packages by name
+if [[ -n "$EXTRA_PACKAGES" ]]; then
+  echo "== Extra packages =="
+  IFS=$' \n\t' read -r -a extra <<< "$EXTRA_PACKAGES"
+  for pkg in "${extra[@]}"; do
+    copy_recursive "${pkg}_*.deb" && copied=$((copied+1)) || missing=$((missing+1))
   done
   echo
 fi
