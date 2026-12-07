@@ -34,7 +34,7 @@ on:
           - "false"
 
   schedule:
-    - cron: "0 14 * * MON"   # weekly, Mondays 06:05 UTC
+    - cron: "0 14 * * MON"   # weekly, Mondays 09:00 EST
 
 permissions:
   contents: read
