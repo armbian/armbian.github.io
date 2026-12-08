@@ -140,7 +140,7 @@ jobs:
               fi
             done
             echo "## Drop incoming/stable" >> "$GITHUB_STEP_SUMMARY"
-            rm -rf "${INCOMING_PATH:?}/stable"
+            sudo rm -rf "${INCOMING_PATH:?}/stable"
             # Publish stable on this run, also when the target is not stable/.
             sudo touch "${STORAGE_PATH}/debs/.stable-ingested"
           }
@@ -173,7 +173,7 @@ jobs:
                 # did not move. Same content in storage: only an attribute failed.
                 if [ "${GP_RC}" -eq 23 ]; then
                   while IFS= read -r -d '' GP_DEB; do
-                    if cmp -s "${GP_DEB}" "${STORAGE_PATH}/${GP_REPO}/${GP_DEB#"${SRC}/"}"; then
+                    if sudo cmp -s "${GP_DEB}" "${STORAGE_PATH}/${GP_REPO}/${GP_DEB#"${SRC}/"}"; then
                       sudo rm -f "${GP_DEB}"
                     else
                       echo "::error::${GP_DEB#"${SRC}/"} did not reach storage"
@@ -302,11 +302,12 @@ jobs:
             # Only complete .deb files: rsync uploads under a temporary name.
             # The file list goes to the log: a full copy is larger than the
             # 1 MiB step summary limit.
-            rsync -av --stats \
+            # The runner user cannot write to storage: copy as root.
+            sudo rsync -av --stats \
               --include='*/' \
               --include='*.deb' \
               --exclude='*' \
-              --omit-dir-times --no-perms --no-group \
+              --omit-dir-times --no-perms --no-owner --no-group \
               "${EXT}/${REPO}/" "${STORAGE_PATH}/${REPO}/" \
               2>&1 | tee "${RUNNER_TEMP}/external-${REPO}.log" || \
               echo "Warning: Some files/attrs were not transferred (code 23)" >> "$GITHUB_STEP_SUMMARY"
