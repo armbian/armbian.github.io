@@ -34,7 +34,7 @@ on:
           - "false"
 
   schedule:
-    - cron: "5 6 * * MON"   # weekly, Mondays 06:05 UTC
+    - cron: "5 14 * * MON"   # weekly, Mondays 09:05 EST. Off the full hour: GitHub delays many runs there.
 
 permissions:
   contents: read
