@@ -1337,7 +1337,7 @@ targets:
       BUILD_MINIMAL: "no"
       BUILD_DESKTOP: "yes"
       DESKTOP_ENVIRONMENT: "hyprland"
-      DESKTOP_TIER: "full"
+      DESKTOP_TIER: "mid"
       ROOTFS_TYPE: "btrfs"
       BTRFS_COMPRESSION: "zstd"
       BOOTSIZE: "2048"
