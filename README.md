@@ -13,7 +13,7 @@ Generated outputs are published to the `data` branch and surfaced through [githu
 
 ## Workflow Status & Monitoring
 
-**[GitHub actions dashboard →](https://actions.armbian.com/?repo=armbian.github.io)**
+**[GitHub Actions dashboard →](https://actions.armbian.com/?repo=armbian.github.io)**
 
 Monitor all automation workflows with real-time status tracking:
 
@@ -26,15 +26,16 @@ Monitor all automation workflows with real-time status tracking:
 
 | Path | Contents |
 |---|---|
-| `board-images/` | Per-board PNG product photos used for thumbnail generation. |
-| `board-vendor-logos/` | Vendor logo assets (PNG / JPG / SVG) used for thumbnail generation. |
+| `board-images/` | Per-board PNG product photos used as inputs for thumbnail generation. |
+| `board-vendor-logos/` | Vendor logo assets (PNG / JPG / SVG) used as inputs for thumbnail generation. |
 | `board-pinouts/` | Per-board pinout references, published to the Armbian cache mirrors. |
 | `board-schematics/` | Per-board schematic references, published to the Armbian cache mirrors. |
-| `board-instructions/` | Per-board flashing / usage instructions (Markdown). |
+| `board-instructions/` | Per-board flashing / usage instructions, published to the Armbian cache mirrors. |
 | `release-targets/` | Inputs and generated outputs for the CI/CD build-target YAML matrix. See [`release-targets/README.md`](release-targets/README.md). |
-| `scripts/` | Python, Node.js and shell helpers invoked by the workflows (JSON index generators, Jira exporter, keyring collector, ping scripts, etc.). |
+| `scripts/` | Python, Node.js and shell helpers invoked by the workflows (JSON index generators, Jira exporter, DUT/partners/featured feed builders, etc.). |
 | `templates/` | Shared templates used by generator scripts. |
-| `.github/workflows/` | GitHub Actions definitions driving automation, data refresh, infrastructure, monitoring and release reporting. |
+| `config/` | Configuration data consumed by generator scripts. |
+| `.github/workflows/` | GitHub Actions workflow definitions for automation, data refresh, infrastructure, monitoring and release reporting. |
 
 The `data` branch is used as a publication target: most workflows regenerate a JSON / YAML / HTML artifact on `main` and commit it to `data/` on the `data` branch (served from [github.armbian.com](https://github.armbian.com/)).
 
@@ -46,9 +47,10 @@ The automation here maintains, among other things:
 - **Download index** — `armbian-images.json` plus a packaged `all-torrents.zip`, aggregated from the Armbian mirror network and enriched with partner/vendor data.
 - **Board inventory** — `image-info.json` is refreshed from the `armbian/build` framework (`./compile.sh inventory-boards`) and feeds the release-target generator.
 - **DUT inventory** — `dut-inventory.json` is derived from NetBox and maps devices-under-test to their serial console TCP ports for CI agents.
-- **Package data** — `base-files.json` (Debian/Ubuntu `base-files` index across releases and architectures) and the latest Debian / Ubuntu archive-keyring `.deb` packages under `data/keyrings/`.
+- **Package data** — `base-files.json` (Debian/Ubuntu `base-files` index across releases and architectures) and the latest Debian / Ubuntu archive-keyring `.deb` packages.
 - **Partner & maintainer data** — `partners.json` and maintainer records (with GitHub avatars and activity timestamps) enriched from Zoho Bigin.
 - **Raspberry Pi Imager JSON** — `rpi-imager.json` manifest for use with the official RPi Imager.
+- **Featured feed** — `featured.json`, a consolidated "what's new" feed combining blog posts, releases, armbian-config software, public sponsors and hand-written entries.
 - **Board & vendor thumbnails** — Multi-width thumbnails rendered from `board-images/` and `board-vendor-logos/` and pushed to the Armbian cache mirrors.
 - **Jira excerpts** — `jira-current.html` / `jira-next.html` HTML snippets listing the current and next planned release's open issues.
 - **Automation status reports** — Per-repository `actions-report-*.json` dumps aggregated for the actions dashboard.
@@ -57,7 +59,7 @@ The automation here maintains, among other things:
 
 The repository is intentionally polyglot — each generator uses the tooling best suited to its data source:
 
-- **Python 3** — most data generators and the release-target engine (`scripts/generate_targets.py`, `scripts/generate_kernel_descriptions.py`, `scripts/generate-base-files-info-json.py`, `scripts/generate-rpi-imager-json.py`, `scripts/ping-unresolved-reviews.py`, `scripts/days_since_last_commit.py`, Jira exporter).
+- **Python 3** — most data generators and the release-target engine (`scripts/generate_targets.py`, `scripts/generate_kernel_descriptions.py`, `scripts/generate-base-files-info-json.py`, `scripts/generate-rpi-imager-json.py`, `scripts/ping-unresolved-reviews.py`, `scripts/days_since_last_commit.py`, the Jira exporter and the featured-feed builder).
 - **Bash / shell** — mirror and index pipelines (e.g. `scripts/generate-armbian-images-json.sh`) and the shell logic inside workflow `run:` steps.
 - **Node.js** — the actions-report scanner (`scripts/generate-actions-report.mjs`) using `fast-glob` and `js-yaml`.
 - **YAML** — GitHub Actions workflow definitions under `.github/workflows/` and the generated build-target matrices under `release-targets/`.
