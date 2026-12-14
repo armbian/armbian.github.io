@@ -19,6 +19,9 @@ uefi-x86:::ENABLE_EXTENSIONS="nvidia"
 musepipro:::ENABLE_EXTENSIONS="v4l2loopback-dkms"
 bananapif3:::ENABLE_EXTENSIONS="v4l2loopback-dkms"
 
+# Cix P1: live ISO. Requires ISO_SUPPORTED=yes in the family (armbian/build#11840).
+cix-acpi:::ENABLE_EXTENSIONS="image-output-iso"
+
 # Seeed boards: vendor-branch only (Seeed extension depends on the
 # vendor U-Boot chain; not for the mainline edge branch).
 # Requires the seeed-extension wrapper extension in armbian/build.
