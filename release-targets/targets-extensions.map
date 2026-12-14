@@ -16,7 +16,7 @@ khadas-vim3:::ENABLE_EXTENSIONS="image-output-oowow"
 khadas-vim3l:::ENABLE_EXTENSIONS="image-output-oowow"
 khadas-vim4:::ENABLE_EXTENSIONS="image-output-oowow"
 uefi-x86:::ENABLE_EXTENSIONS="nvidia,image-output-iso"
-uefi-arm64:::ENABLE_EXTENSIONS="image-output-iso"
+uefi-arm64:::ENABLE_EXTENSIONS="nvidia,image-output-iso"
 musepipro:::ENABLE_EXTENSIONS="v4l2loopback-dkms"
 bananapif3:::ENABLE_EXTENSIONS="v4l2loopback-dkms"
 
