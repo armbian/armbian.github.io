@@ -67,9 +67,23 @@ def request(url, body=None, retries=5):
     raise RuntimeError(f"Retries exhausted: {url}")
 
 
-def graphql(query, variables):
-    _, _, res = request(f"{API}/graphql", {"query": query, "variables": variables})
-    return res
+def graphql(query, variables, retries=5):
+    """Return the data of a GraphQL call. GitHub reports errors with HTTP 200:
+    wait out a rate limit, and raise when there is no data. A partial error
+    (an unknown user) still has data."""
+    for attempt in range(retries):
+        _, headers, res = request(f"{API}/graphql", {"query": query, "variables": variables})
+        errors = (res or {}).get("errors") or []
+        if any(e.get("type") == "RATE_LIMITED" for e in errors):
+            reset = headers.get("X-RateLimit-Reset")
+            wait = max(int(reset) - int(time.time()), 0) + 1 if reset else 60 * 2 ** attempt
+            print(f"GraphQL rate limited, waiting {wait}s", file=sys.stderr, flush=True)
+            time.sleep(wait)
+            continue
+        if not (res or {}).get("data"):
+            raise RuntimeError(f"GraphQL returned no data: {errors}")
+        return res["data"]
+    raise RuntimeError("GraphQL retries exhausted")
 
 
 def calendar_batch(org_id, users):
@@ -80,8 +94,7 @@ def calendar_batch(org_id, users):
         f' {{ weeks {{ contributionDays {{ date contributionCount }} }} }} }} }}'
         for i, u in enumerate(users)
     )
-    res = graphql(f"query($org: ID!) {{{fields} }}", {"org": org_id})
-    data = res.get("data") or {}
+    data = graphql(f"query($org: ID!) {{{fields} }}", {"org": org_id})
     out = {}
     for i, u in enumerate(users):
         node = data.get(f"u{i}")
@@ -94,13 +107,18 @@ def calendar_batch(org_id, users):
 
 
 def search_last_date(user):
-    """Latest commit or issue/PR date in the org, None if none."""
+    """Latest commit or issue/PR date in the org, None if none.
+    Raise on a rejected or incomplete search: only a complete result goes to the cache."""
     dates = []
     for kind, sort, key in (("commits", "author-date", None), ("issues", "created", "created_at")):
         time.sleep(SEARCH_INTERVAL)
         status, _, res = request(
             f"{API}/search/{kind}?q=author:{user}+org:{ORG}&sort={sort}&order=desc&per_page=1")
-        if status == 422 or not res or not res.get("items"):
+        if status == 422:
+            raise RuntimeError(f"{kind} search rejected the query (unknown user?)")
+        if not res or res.get("incomplete_results"):
+            raise RuntimeError(f"{kind} search is incomplete")
+        if not res.get("items"):
             continue
         item = res["items"][0]
         dates.append((item[key] if key else item["commit"]["author"]["date"])[:10])
@@ -134,7 +152,7 @@ def main():
                 continue
             rows.append((user, row))
 
-    org_id = graphql("{ organization(login: \"%s\") { id } }" % ORG, {})["data"]["organization"]["id"]
+    org_id = graphql("{ organization(login: \"%s\") { id } }" % ORG, {})["organization"]["id"]
     users = sorted({u for u, _ in rows})
     batches = [users[i:i + BATCH] for i in range(0, len(users), BATCH)]
     found = {}
