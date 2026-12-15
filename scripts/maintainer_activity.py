@@ -10,6 +10,8 @@ Activity is the latest of two sources:
 - Search API for commits and issues/PRs. It is slow (30 calls a minute), so
   its result is cached in the previous output (Search_activity, Search_date).
   Each run searches the maintainers without cache, then refreshes the oldest.
+The output keeps the latest date a run saw (Last_activity): the calendar
+forgets a review after one year.
 """
 import json
 import os
@@ -69,8 +71,9 @@ def request(url, body=None, retries=5):
 
 def graphql(query, variables, retries=5):
     """Return the data of a GraphQL call. GitHub reports errors with HTTP 200:
-    wait out a rate limit, and raise when there is no data. A partial error
-    (an unknown user) still has data."""
+    wait out a rate limit, and retry any other error. Only NOT_FOUND (an
+    unknown user) is a valid partial result: its alias is null in the data."""
+    errors = []
     for attempt in range(retries):
         _, headers, res = request(f"{API}/graphql", {"query": query, "variables": variables})
         errors = (res or {}).get("errors") or []
@@ -80,10 +83,11 @@ def graphql(query, variables, retries=5):
             print(f"GraphQL rate limited, waiting {wait}s", file=sys.stderr, flush=True)
             time.sleep(wait)
             continue
-        if not (res or {}).get("data"):
-            raise RuntimeError(f"GraphQL returned no data: {errors}")
-        return res["data"]
-    raise RuntimeError("GraphQL retries exhausted")
+        if (res or {}).get("data") and all(e.get("type") == "NOT_FOUND" for e in errors):
+            return res["data"]
+        print(f"GraphQL error, retrying: {errors}", file=sys.stderr, flush=True)
+        time.sleep(5 * 2 ** attempt)
+    raise RuntimeError(f"GraphQL failed: {errors}")
 
 
 def calendar_batch(org_id, users):
@@ -131,12 +135,16 @@ def main():
 
     # user: (Search_activity, Search_date). Search_activity is null when search found nothing.
     cache = {}
+    # user: Last_activity, the latest date a run saw. The calendar forgets after one year.
+    seen = {}
     try:
         with open(previous_file) as f:
             for m in json.load(f):
+                user = (m.get("Github") or "").rstrip("/").rsplit("/", 1)[-1]
                 if m.get("Search_date"):
-                    user = (m.get("Github") or "").rstrip("/").rsplit("/", 1)[-1]
                     cache[user] = (m.get("Search_activity"), m["Search_date"])
+                if m.get("Last_activity"):
+                    seen[user] = m["Last_activity"]
     except (OSError, ValueError) as e:
         warn(f"No previous maintainers data, search cache is empty: {e}")
 
@@ -161,11 +169,12 @@ def main():
             try:
                 found.update(future.result())
             except Exception as e:
-                warn(f"GraphQL lookup failed for {', '.join(batch)}: {e}")
+                # No output: without the calendar, an active reviewer looks inactive.
+                sys.exit(f"::error::GraphQL lookup failed for {', '.join(batch)}: {e}")
 
-    # Search the maintainers with no calendar activity and no cache, then the oldest cache.
-    must = [u for u in users if u not in cache and found.get(u, ("", None))[1] is None]
-    rest = sorted((u for u in users if u not in must), key=lambda u: cache.get(u, (None, ""))[1])
+    # Search all maintainers without cache, then the oldest cache entries.
+    must = [u for u in users if u not in cache]
+    rest = sorted((u for u in users if u in cache), key=lambda u: cache[u][1])
     searched = {}
     for user in must + rest[:REFRESH]:
         try:
@@ -180,7 +189,7 @@ def main():
         if user not in found:
             warn(f"Could not fetch avatar for {user}")
         search, search_date = searched.get(user) or cache.get(user, (None, None))
-        last = max(filter(None, (calendar, search)), default=None)
+        last = max(filter(None, (calendar, search, seen.get(user))), default=None)
         days = (today - date.fromisoformat(last)).days if last else -1
         print(f"{user}: {days} days (calendar {calendar}, search {search} of {search_date})", flush=True)
 
@@ -188,6 +197,8 @@ def main():
             row["First_Name"] = row["Last_Name"]
         del row["Last_Name"]
         row.update(Avatar=avatar, Days_since_last_activity=days)
+        if last:
+            row.update(Last_activity=last)
         if search_date:
             row.update(Search_activity=search, Search_date=search_date)
         out.append(row)
