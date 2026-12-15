@@ -4,10 +4,12 @@
 Usage: maintainer_activity.py ZOHO_RESPONSE.json PREVIOUS_MAINTAINERS.json OUTPUT.json
 Token: GH_TOKEN environment variable.
 
-GraphQL contribution calendars give activity of the last year for all
-maintainers in parallel batches. Older activity comes from the
-Last_activity date in the previous output. Search API is the fallback
-for maintainers without that date.
+Activity is the latest of two sources:
+- GraphQL org contribution calendar of the last year, fetched in parallel batches.
+  It counts reviews, but not commits from authors outside the org.
+- Search API for commits and issues/PRs. It is slow (30 calls a minute), so
+  its result is cached in the previous output (Search_activity, Search_date).
+  Each run searches the maintainers without cache, then refreshes the oldest.
 """
 import json
 import os
@@ -21,6 +23,8 @@ from datetime import date, datetime, timezone
 API = "https://api.github.com"
 ORG = "armbian"
 BATCH = 10
+REFRESH = 12  # cached searches to refresh per run
+SEARCH_INTERVAL = 2.1  # seconds, stays under 30 search calls a minute
 TOKEN = os.environ["GH_TOKEN"]
 
 
@@ -90,9 +94,10 @@ def calendar_batch(org_id, users):
 
 
 def search_last_date(user):
-    """Latest commit or issue/PR date in the org, None if none. Slow: Search API."""
+    """Latest commit or issue/PR date in the org, None if none."""
     dates = []
     for kind, sort, key in (("commits", "author-date", None), ("issues", "created", "created_at")):
+        time.sleep(SEARCH_INTERVAL)
         status, _, res = request(
             f"{API}/search/{kind}?q=author:{user}+org:{ORG}&sort={sort}&order=desc&per_page=1")
         if status == 422 or not res or not res.get("items"):
@@ -106,15 +111,16 @@ def main():
     zoho_file, previous_file, output_file = sys.argv[1:4]
     today = datetime.now(timezone.utc).date()
 
-    # Last_activity: "YYYY-MM-DD", or null when search found no activity at all.
+    # user: (Search_activity, Search_date). Search_activity is null when search found nothing.
     cache = {}
     try:
         with open(previous_file) as f:
             for m in json.load(f):
-                if "Last_activity" in m:
-                    cache[(m.get("Github") or "").rstrip("/").rsplit("/", 1)[-1]] = m["Last_activity"]
+                if m.get("Search_date"):
+                    user = (m.get("Github") or "").rstrip("/").rsplit("/", 1)[-1]
+                    cache[user] = (m.get("Search_activity"), m["Search_date"])
     except (OSError, ValueError) as e:
-        warn(f"No previous maintainers data, activity cache is empty: {e}")
+        warn(f"No previous maintainers data, search cache is empty: {e}")
 
     rows = []
     with open(zoho_file) as f:
@@ -139,29 +145,33 @@ def main():
             except Exception as e:
                 warn(f"GraphQL lookup failed for {', '.join(batch)}: {e}")
 
+    # Search the maintainers with no calendar activity and no cache, then the oldest cache.
+    must = [u for u in users if u not in cache and found.get(u, ("", None))[1] is None]
+    rest = sorted((u for u in users if u not in must), key=lambda u: cache.get(u, (None, ""))[1])
+    searched = {}
+    for user in must + rest[:REFRESH]:
+        try:
+            searched[user] = (search_last_date(user), today.isoformat())
+        except Exception as e:
+            warn(f"Search failed for {user}: {e}")
+    print(f"Searched {len(searched)} maintainers.", flush=True)
+
     out = []
     for user, row in rows:
-        avatar, last = found.get(user, ("", None))
+        avatar, calendar = found.get(user, ("", None))
         if user not in found:
             warn(f"Could not fetch avatar for {user}")
-        source = "calendar"
-        if last is None and user in cache:
-            last, source = cache[user], "cache"
-        elif last is None:
-            try:
-                last, source = search_last_date(user), "search"
-            except Exception as e:
-                warn(f"Lookup failed for {user}, skipping activity data: {e}")
-                source = None
+        search, search_date = searched.get(user) or cache.get(user, (None, None))
+        last = max(filter(None, (calendar, search)), default=None)
         days = (today - date.fromisoformat(last)).days if last else -1
-        print(f"{user}: {days} days ({source})", flush=True)
+        print(f"{user}: {days} days (calendar {calendar}, search {search} of {search_date})", flush=True)
 
         if not row["First_Name"] and row["Last_Name"]:
             row["First_Name"] = row["Last_Name"]
         del row["Last_Name"]
         row.update(Avatar=avatar, Days_since_last_activity=days)
-        if source:
-            row["Last_activity"] = last
+        if search_date:
+            row.update(Search_activity=search, Search_date=search_date)
         out.append(row)
 
     with open(output_file, "w") as f:
