@@ -727,12 +727,6 @@ def select_one_branch_per_board(boards):
     return list(seen_boards.values())
 
 
-# arm64 image jobs per matrix run that stay on ARM64 runners. The rest
-# overflow to the X64 'images' runners instead of queueing behind the smaller
-# ARM64 pool. Needs armbian/build#10967.
-ARM64_IMAGE_NATIVE_FACTOR = 3     # jobs per ARM64 'images' runner kept native
-ARM64_IMAGE_NATIVE_FALLBACK = 80  # used when the runner list is not readable
-
 # Kernel jobs build only on 'alfa' and 'beta' runners (alfa runners also carry
 # 'beta'). The first KERNEL_ALFA_FIRST kernel jobs per arch need 'alfa'; the
 # rest need 'beta', so a big rebuild uses the whole alfa+beta pool.
@@ -779,16 +773,6 @@ def count_runners(*labels):
 
 
 @functools.lru_cache(maxsize=None)
-def arm64_image_native_max():
-    """ARM64_IMAGE_NATIVE_FACTOR x the runners labelled 'images' and 'ARM64'.
-    Falls back to ARM64_IMAGE_NATIVE_FALLBACK."""
-    arm64 = count_runners("images", "ARM64")
-    value = round(arm64 * ARM64_IMAGE_NATIVE_FACTOR) if arm64 else ARM64_IMAGE_NATIVE_FALLBACK
-    print(f"ARM64 'images' runners: {arm64}, image-arm64 native max: {value}", file=sys.stderr)
-    return value
-
-
-@functools.lru_cache(maxsize=None)
 def kernel_overflow_yaml():
     """'by-name-and-arch-overflow-max' entries that send the first
     KERNEL_ALFA_FIRST kernel jobs per arch to 'alfa' and the rest to 'beta'.
@@ -798,7 +782,8 @@ def kernel_overflow_yaml():
     print(f"'beta' runners: {beta}, kernel jobs first on 'alfa': {KERNEL_ALFA_FIRST}", file=sys.stderr)
     if not beta:
         return ""
-    return "".join(f"""
+    return """
+    by-name-and-arch-overflow-max:""" + "".join(f"""
       kernel-{arch}:
         max: {KERNEL_ALFA_FIRST}
         runs-on: [ "self-hosted", "Linux", "alfa" ]
@@ -827,12 +812,7 @@ armbian-gha: &armbian-gha
       image-arm64: [ "self-hosted", "Linux", 'images', 'ARM64' ]
       image-amd64: [ "self-hosted", "Linux", 'images', "X64" ]
       image-riscv64: [ "self-hosted", "Linux", 'images', "X64" ]
-      image-loong64: [ "self-hosted", "Linux", 'images', "X64" ]
-    by-name-and-arch-overflow-max:
-      image-arm64:
-        max: """ + str(arm64_image_native_max()) + """
-        runs-on: [ "self-hosted", "Linux", 'images', 'ARM64' ]
-        runs-on-over-max: [ "self-hosted", "Linux", 'images', "X64" ]""" + kernel_overflow_yaml() + """
+      image-loong64: [ "self-hosted", "Linux", 'images', "X64" ]""" + kernel_overflow_yaml() + """
 
 lists:
 """
