@@ -77,11 +77,13 @@ overrides:
     #   - uefi-arm64 defaults to xfce_desktop (arm64=slow+video), so
     #     this entry switches both the suffix AND the branch — we
     #     want GNOME exposed for arm64 UEFI, not XFCE.
+    # The edge GNOME ISO has an encrypted root: its name has "-crypt".
+    # The optional group also matches the older images without it.
     # Release stays at the standard Ubuntu codename (resolute) via
     # field-level fall-through.
     desktop:
       branch: edge
-      suffix: gnome_desktop
+      suffix: gnome(-crypt)?_desktop
 
   - boards: [beaglebadge]
     # BeagleBadge has only 256 MB RAM. Keep its display capability in the
