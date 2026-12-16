@@ -73,6 +73,12 @@ def graphql(query, variables, retries=5):
     """Return the data of a GraphQL call. GitHub reports errors with HTTP 200:
     wait out a rate limit, and retry any other error. Only NOT_FOUND (an
     unknown user) is a valid partial result: its alias is null in the data."""
+    def unknown_user(e, data):
+        # NOT_FOUND on a top-level user alias whose data is null. A nested
+        # NOT_FOUND is a failed field of a known user: no valid result.
+        path = e.get("path") or []
+        return e.get("type") == "NOT_FOUND" and len(path) == 1 and path[0] in data and data[path[0]] is None
+
     errors = []
     for attempt in range(retries):
         _, headers, res = request(f"{API}/graphql", {"query": query, "variables": variables})
@@ -83,8 +89,9 @@ def graphql(query, variables, retries=5):
             print(f"GraphQL rate limited, waiting {wait}s", file=sys.stderr, flush=True)
             time.sleep(wait)
             continue
-        if (res or {}).get("data") and all(e.get("type") == "NOT_FOUND" for e in errors):
-            return res["data"]
+        data = (res or {}).get("data")
+        if data and all(unknown_user(e, data) for e in errors):
+            return data
         print(f"GraphQL error, retrying: {errors}", file=sys.stderr, flush=True)
         time.sleep(5 * 2 ** attempt)
     raise RuntimeError(f"GraphQL failed: {errors}")
