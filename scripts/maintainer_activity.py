@@ -147,7 +147,7 @@ def main():
     try:
         with open(previous_file) as f:
             for m in json.load(f):
-                user = (m.get("Github") or "").rstrip("/").rsplit("/", 1)[-1]
+                user = (m.get("Github") or "").rstrip("/").rsplit("/", 1)[-1].lower()
                 if m.get("Search_date"):
                     cache[user] = (m.get("Search_activity"), m["Search_date"])
                 if m.get("Last_activity"):
@@ -160,7 +160,7 @@ def main():
         for row in json.load(f)["data"]:
             row = {k: row.get(k) for k in
                    ("First_Name", "Last_Name", "Github", "Team", "Maintaining", "Your_core_competences")}
-            user = (row["Github"] or "").rstrip("/").rsplit("/", 1)[-1]
+            user = (row["Github"] or "").rstrip("/").rsplit("/", 1)[-1].lower()
             if not user or user in ("null", "."):
                 warn(f"Skipping maintainer '{row['First_Name'] or ''} {row['Last_Name'] or ''}'"
                      " - no GitHub profile set")
