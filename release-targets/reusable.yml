@@ -39,6 +39,7 @@
 #   branch          : Only include images from this branch (e.g., "current")
 #                     If omitted, all branches are included
 #   file_extension  : Only include images with this extension (e.g., "img.xz")
+#                     A comma-separated list is accepted (e.g., "img.xz,iso")
 #                     If omitted, all file types are included
 #
 # Support Levels:
@@ -133,7 +134,7 @@ boards:
 
     # The magic: reuse artifact set
     uses: "uefi-x86"
-    file_extension: "img.xz"
+    file_extension: "img.xz,iso"
 
   - board_slug: "raspberrypizero2w"
     board_name: "Raspberry Pi Zero 2W"
@@ -355,7 +356,7 @@ boards:
     board_support: "conf"
     board_introduced: "2024"
     uses: "cix-acpi"
-    file_extension: "img.xz"
+    file_extension: "img.xz,iso"
 
   - board_slug: "orangepi6-plus"
     board_name: "Orangepi 6 Plus"
@@ -363,7 +364,7 @@ boards:
     board_support: "csc"
     board_introduced: "2025"
     uses: "cix-acpi"
-    file_extension: "img.xz"
+    file_extension: "img.xz,iso"
 
   - board_slug: "radxa-orion-o6"
     board_name: "Radxa Orion O6"
@@ -371,7 +372,7 @@ boards:
     board_support: "conf"
     board_introduced: "2025"
     uses: "cix-acpi"
-    file_extension: "img.xz"
+    file_extension: "img.xz,iso"
 
   - board_slug: "radxa-orion-o6n"
     board_name: "Radxa Orion O6N"
@@ -379,7 +380,7 @@ boards:
     board_support: "conf"
     board_introduced: "2025"
     uses: "cix-acpi"
-    file_extension: "img.xz"
+    file_extension: "img.xz,iso"
 
   - board_slug: "orangepi6"
     board_name: "Orangepi 6"
@@ -387,7 +388,7 @@ boards:
     board_support: "csc"
     board_introduced: "2026"
     uses: "cix-acpi"
-    file_extension: "img.xz"
+    file_extension: "img.xz,iso"
 
   - board_slug: "metacomputing-aipc"
     board_name: "MetaComputing AI PC"
@@ -395,4 +396,4 @@ boards:
     board_support: "csc"
     board_introduced: "2025"
     uses: "cix-acpi"
-    file_extension: "img.xz"
+    file_extension: "img.xz,iso"

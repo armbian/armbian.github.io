@@ -901,12 +901,14 @@ cat "$tmpdir/a.txt" "$tmpdir/bcd.txt" >"$feed"
           continue
         fi
 
-        # Apply file extension filter if specified
+        # Apply file extension filter if specified. Accepts a comma-separated
+        # list (e.g. "img.xz,iso"), as the branch filter does.
         if [[ -n "$ext_filter" ]]; then
-          # Remove leading dot if present for matching
-          ext_filter="${ext_filter#.}"
+          # Remove leading dots for matching
+          ext_filter=",${ext_filter//[[:space:]]/},"
+          ext_filter="${ext_filter//,./,}"
           current_ext="${FILE_EXTENSION#.}"
-          if [[ "$current_ext" != "$ext_filter" ]]; then
+          if [[ "$ext_filter" != *",${current_ext},"* ]]; then
             continue
           fi
         fi
