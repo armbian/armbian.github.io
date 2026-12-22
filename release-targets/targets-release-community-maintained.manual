@@ -17,6 +17,20 @@ cli-stable-debian:
     - { BOARD: aml-s9xx-box, BRANCH: edge }
     - { BOARD: eltay-rm66, BRANCH: vendor }
 
+# Debian minimal
+minimal-stable-debian:
+  enabled: yes
+  configs: [ armbian-community ]
+  pipeline:
+    gha: *armbian-gha
+  build-image: "yes"
+  vars:
+    RELEASE: DEBIAN
+    BUILD_MINIMAL: "yes"
+    BUILD_DESKTOP: "no"
+  items:
+    - { BOARD: oneplus-negroni, BRANCH: edge }
+
 # Ubuntu cli
 cli-stable-ubuntu:
   enabled: yes
