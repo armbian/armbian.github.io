@@ -6,10 +6,10 @@
 - The UEFI firmware (EDK2) is in SPI NOR flash. To update it from Armbian, run:
 
 ```sh
-sudo armbian-install bootloader --target mtd
+sudo armbian-install bootloader --target mtd --yes
 ```
 
-The command saves the old SPI NOR contents to `/var/backups` first.
+The command overwrites the SPI NOR. It first saves the old contents to `/var/backups/spinor-<date>-<time>.bin`. Copy this file to other media. A new image on UFS erases it.
 
 ## Installation to UFS
 
@@ -24,7 +24,7 @@ Armbian writes to the onboard UFS in EDL (Emergency Download) mode.
 3. Connect the USB-C port to your computer.
 4. Release the **EDL** button.
 5. Connect the 20 V power adapter.
-6. Run `lsusb`. The board shows as `05c6:9008`.
+6. On Linux, run `lsusb`. The board shows as `05c6:9008`. On Windows, Device Manager shows `Qualcomm HS-USB QDLoader 9008`.
 7. Open Armbian Imager, select the board and the image, and write it.
 8. Disconnect the power adapter and the USB cable. Connect the power adapter again to boot.
 
@@ -34,9 +34,10 @@ The Radxa page [Entering EDL Mode](https://docs.radxa.com/en/dragon/q8b/low-leve
 
 Use this if the board does not boot.
 
-1. If the UEFI firmware still starts, boot from USB or a microSD card. Both come
-   before NVMe and UFS in the boot order. Restore the previous SPI NOR contents
-   from `/var/backups`.
+1. If the UEFI firmware still starts, boot Armbian from USB or a microSD card.
+   Both come before NVMe and UFS in the boot order. To write the SPI NOR
+   firmware again, run the update command above. Armbian has no restore
+   command for the `spinor-*.bin` backup. Keep the backup for an EDL restore.
 2. If the UEFI firmware does not start, put the board in EDL mode. Write the
    firmware as the Radxa page
    [Flashing BIOS Firmware](https://docs.radxa.com/en/dragon/q8b/low-level-dev/spi-fw)
