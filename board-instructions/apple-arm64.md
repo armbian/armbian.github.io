@@ -16,7 +16,7 @@ Make a backup of your data in macOS before you start.
 1. In macOS, open **Terminal**.
 2. Run the installer:
    ```sh
-   curl -sL https://fi.mirror.armbian.de/incoming/apple-arm64/install | sh
+   curl -sL https://k-space.ee.armbian.com/incoming/apple-arm64/install | sh
    ```
 3. Follow the installer. Select the free space or shrink macOS, then select **Armbian**.
 4. When the installer tells you, shut down the Mac. Wait 15 seconds.
