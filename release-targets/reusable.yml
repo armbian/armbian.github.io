@@ -99,6 +99,14 @@
 # - Platinum support tracking is independent per virtual board slug
 # - Promotion status is evaluated independently for each virtual board
 #
+# Image Suffix Filter
+# -------------------
+#   app             : Only include images with this image suffix (APP field),
+#                     e.g. "gb10" for ..._7.3.11-gb10_minimal.iso. An extension
+#                     in armbian/build sets it (EXTRA_IMAGE_SUFFIXES).
+#   exclusive       : true = these images show only on this board, not on the
+#                     base board page or on other boards that use it.
+#
 # File Extension Filter
 # --------------------
 # The file_extension filter matches against the FILE_EXTENSION field in the
@@ -397,3 +405,17 @@ boards:
     board_introduced: "2025"
     uses: "cix-acpi"
     file_extension: "img.xz,iso"
+
+  # ---------------------------------------------------------------------
+  # NVIDIA GB10 machines on uefi-arm64 images built with the nvidia-gb10
+  # extension (image suffix -gb10). These images do not show on uefi-arm64.
+
+  - board_slug: "nvidia-dgx-spark"
+    board_name: "NVIDIA DGX Spark series"
+    board_vendor: "nvidia"
+    board_support: "wip"
+    board_introduced: "2025"
+    uses: "uefi-arm64"
+    branch: "edge"
+    app: "gb10"
+    exclusive: true

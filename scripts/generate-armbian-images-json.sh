@@ -113,12 +113,15 @@ declare -A REUSABLE_BOARD_BRANCH=()     # board_slug -> branch_filter (optional)
 declare -A REUSABLE_BOARD_EXT=()        # board_slug -> file_extension_filter (optional)
 declare -A REUSABLE_BOARD_META=()       # board_slug -> "name|vendor|support"
 declare -A HIDDEN_BOARDS=()             # board_slug -> 1 (no own download entries)
+declare -A REUSABLE_BOARD_APP=()        # board_slug -> image suffix filter (optional)
+declare -A MARKER_APPS=()               # image suffix -> 1 (parsed into APP)
+declare -A EXCLUSIVE_APPS=()            # "base_slug|suffix" -> 1 (not on the base board page)
 
 if [[ -f "$REUSABLE_FILE" ]]; then
   echo "▶ Loading reusable board definitions from ${REUSABLE_FILE}…" >&2
 
   # \x1f, not tab: whitespace IFS merges empty fields and shifts the rest.
-  while IFS=$'\x1f' read -r slug name vendor support uses branch ext introduced; do
+  while IFS=$'\x1f' read -r slug name vendor support uses branch ext introduced app exclusive; do
     slug="${slug,,}"
     [[ -z "$slug" ]] && continue
 
@@ -127,6 +130,11 @@ if [[ -f "$REUSABLE_FILE" ]]; then
     REUSABLE_BOARD_BRANCH["$slug"]="${branch:-}"
     REUSABLE_BOARD_EXT["$slug"]="${ext:-}"
     REUSABLE_BOARD_META["$slug"]="${name:-}|${vendor:-}|${support:-}"
+    REUSABLE_BOARD_APP["$slug"]="${app:-}"
+    if [[ -n "$app" ]]; then
+      MARKER_APPS["$app"]=1
+      [[ "${exclusive,,}" == "true" ]] && EXCLUSIVE_APPS["${uses}|${app}"]=1
+    fi
 
     # Add to board maps (overwrites if exists)
     [[ -n "$name" ]] && BOARD_NAME_MAP["$slug"]="$name"
@@ -135,7 +143,7 @@ if [[ -f "$REUSABLE_FILE" ]]; then
     [[ -n "$introduced" ]] && BOARD_INTRODUCED_MAP["$slug"]="$introduced"
 
     ext_msg="${ext:+ (ext: ${ext})}"
-    echo "  - ${slug} → ${uses}${branch:+ (branch: ${branch})}${ext_msg}" >&2
+    echo "  - ${slug} → ${uses}${branch:+ (branch: ${branch})}${ext_msg}${app:+ (app: ${app})}" >&2
   done < <(
     python3 -c "
 import yaml, sys
@@ -151,7 +159,9 @@ try:
             str(b.get('uses', '')),
             str(b.get('branch', '')),
             str(b.get('file_extension', '')),
-            str(b.get('board_introduced', ''))
+            str(b.get('board_introduced', '')),
+            str(b.get('app', '') or ''),
+            str(b.get('exclusive', False))
         ]))
 except Exception as e:
     sys.stderr.write(f'Error loading reusable.yml: {e}\n')
@@ -388,6 +398,13 @@ split_desktop_tail() {
     *-ufs)
       variant="${tail%-ufs}"
       app="ufs"
+      ;;
+    *-*)
+      # An image suffix that a reusable board filters on (app: in reusable.yml)
+      if [[ -n "${MARKER_APPS[${tail##*-}]:-}" ]]; then
+        variant="${tail%-*}"
+        app="${tail##*-}"
+      fi
       ;;
   esac
 
@@ -635,6 +652,7 @@ parse_image_name() {
       app="$suffix"
     else
       [[ "$suffix" == "ufs" ]] && app="ufs"
+      [[ -n "${MARKER_APPS[$suffix]:-}" ]] && app="$suffix"
     fi
   fi
 
@@ -881,7 +899,9 @@ cat "$tmpdir/a.txt" "$tmpdir/bcd.txt" >"$feed"
         PLAT_EXPIRED="false"
       fi
     fi
-    if [[ -z "${HIDDEN_BOARDS[$BOARD_SLUG]:-}" ]]; then
+    # An image that an exclusive reusable board claims (app: + exclusive: true)
+    # shows only on that board, not on its base board.
+    if [[ -z "${HIDDEN_BOARDS[$BOARD_SLUG]:-}" && -z "${EXCLUSIVE_APPS[${BOARD_SLUG}|${APP}]:-}" ]]; then
       echo "${BOARD_SLUG}|${BOARD_NAME_MAP[$BOARD_SLUG]:-}|${BOARD_VENDOR}|${BOARD_SUPPORT}|${BOARD_INTRODUCED_MAP[$BOARD_SLUG]:-}|${C_NAME}|${C_WEB}|${C_LOGO}|${B_PINOUT}|${B_SCHEMATIC}|${B_INSTRUCTIONS}|${VER}|${FILE_URL}|${ASC}|${SHA}|${TOR}|${REDI_URL}|${REDI_URL}.asc|${REDI_URL}.sha|${REDI_URL}.torrent|${IMAGE_SIZE}|${DATE}|${DISTRO}|${BRANCH}|${VARIANT}|${APP}|${PROMOTED}|${REPO}|${FILE_EXTENSION}|${FILE_COMPANION}|${KERNEL_VERSION}|${PLAT}|${PLAT_EXPIRED}|${PLAT_UNTIL}"
     fi
 
@@ -893,6 +913,15 @@ cat "$tmpdir/a.txt" "$tmpdir/bcd.txt" >"$feed"
       if [[ "$BOARD_SLUG" == "$base_slug" ]]; then
         branch_filter="${REUSABLE_BOARD_BRANCH[$reusable_slug]:-}"
         ext_filter="${REUSABLE_BOARD_EXT[$reusable_slug]:-}"
+        app_filter="${REUSABLE_BOARD_APP[$reusable_slug]:-}"
+
+        # Apply the image suffix filter. Without one, skip the images that an
+        # exclusive reusable board claims.
+        if [[ -n "$app_filter" ]]; then
+          [[ "$APP" == "$app_filter" ]] || continue
+        elif [[ -n "${EXCLUSIVE_APPS[${base_slug}|${APP}]:-}" ]]; then
+          continue
+        fi
 
         # Apply branch filter if specified. Accepts a comma-separated list
         # (e.g. "current,vendor") — include the image if its branch is any of
