@@ -274,3 +274,40 @@ desktop-stable-ubuntu-i3-wm-uefi:
   items:
     - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
+
+# NVIDIA GB10 (DGX Spark series) - uefi-arm64 with the nvidia-gb10 extension.
+# Pinned to resolute. The -gb10 images show only on the nvidia-dgx-spark page
+# (release-targets/reusable.yml), not on uefi-arm64.
+minimal-ubuntu-gb10-uefi:
+  enabled: yes
+  configs: [ armbian-images ]
+  pipeline:
+    gha: *armbian-gha
+  build-image: "yes"
+  vars:
+    RELEASE: resolute
+    BUILD_MINIMAL: "yes"
+    BUILD_DESKTOP: "no"
+  items:
+    - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "nvidia-gb10,image-output-iso" }
+
+desktop-ubuntu-gnome-gb10-uefi:
+  enabled: yes
+  configs: [ armbian-images ]
+  pipeline:
+    gha: *armbian-gha
+  build-image: "yes"
+  vars:
+    RELEASE: resolute
+    BUILD_MINIMAL: "no"
+    BUILD_DESKTOP: "yes"
+    DESKTOP_ENVIRONMENT: "gnome"
+    DESKTOP_TIER: "mid"
+    ROOTFS_TYPE: "btrfs"
+    BTRFS_COMPRESSION: "zstd"
+    BOOTSIZE: "2048"
+    CRYPTROOT_ENABLE: "yes"
+    CRYPTROOT_AUTOUNLOCK: "yes"
+    CRYPTROOT_SSH_UNLOCK: "no"
+  items:
+    - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "nvidia-gb10,image-output-iso" }
