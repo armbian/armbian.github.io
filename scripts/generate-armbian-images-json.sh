@@ -399,14 +399,23 @@ split_desktop_tail() {
       variant="${tail%-ufs}"
       app="ufs"
       ;;
-    *-*)
-      # An image suffix that a reusable board filters on (app: in reusable.yml)
-      if [[ -n "${MARKER_APPS[${tail##*-}]:-}" ]]; then
-        variant="${tail%-*}"
-        app="${tail##*-}"
-      fi
-      ;;
   esac
+
+  # An image suffix that a reusable board filters on (app: in reusable.yml).
+  # It can come before or after other suffixes (gnome-gb10-crypt,
+  # gnome-crypt-gb10): remove only the marker from the variant.
+  if [[ -z "$app" && "$tail" == *-* ]]; then
+    local -a toks=() rest=()
+    local tok
+    IFS='-' read -r -a toks <<<"$tail"
+    for tok in "${toks[@]:1}"; do
+      if [[ -z "$app" && -n "${MARKER_APPS[$tok]:-}" ]]; then app="$tok"; else rest+=("$tok"); fi
+    done
+    if [[ -n "$app" ]]; then
+      variant="${toks[0]}"
+      for tok in "${rest[@]}"; do variant+="-${tok}"; done
+    fi
+  fi
 
   printf '%s\n' "$variant" "$app"
 }
@@ -652,7 +661,13 @@ parse_image_name() {
       app="$suffix"
     else
       [[ "$suffix" == "ufs" ]] && app="ufs"
-      [[ -n "${MARKER_APPS[$suffix]:-}" ]] && app="$suffix"
+      # A marker suffix can come before other suffixes (7.3.11-gb10-crypt).
+      local -a ktoks=()
+      local ktok
+      IFS='-' read -r -a ktoks <<<"$(strip_img_ext "$kernel")"
+      for ktok in "${ktoks[@]:1}"; do
+        if [[ -n "${MARKER_APPS[$ktok]:-}" ]]; then app="$ktok"; break; fi
+      done
     fi
   fi
 
