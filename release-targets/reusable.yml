@@ -416,6 +416,6 @@ boards:
     board_support: "wip"
     board_introduced: "2025"
     uses: "uefi-arm64"
-    branch: "edge"
+    branch: "current"
     app: "gb10"
     exclusive: true

@@ -289,7 +289,7 @@ minimal-ubuntu-gb10-uefi:
     BUILD_MINIMAL: "yes"
     BUILD_DESKTOP: "no"
   items:
-    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "nvidia-gb10,image-output-iso" }
+    - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "nvidia-gb10,image-output-iso" }
 
 desktop-ubuntu-gnome-gb10-uefi:
   enabled: yes
@@ -310,4 +310,4 @@ desktop-ubuntu-gnome-gb10-uefi:
     CRYPTROOT_AUTOUNLOCK: "yes"
     CRYPTROOT_SSH_UNLOCK: "no"
   items:
-    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "nvidia-gb10,image-output-iso" }
+    - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "nvidia-gb10,image-output-iso" }
