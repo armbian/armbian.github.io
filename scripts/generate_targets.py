@@ -586,7 +586,7 @@ def get_soc_extensions(entry, extensions_map=None, remove_extensions_map=None):
     return ','.join(extensions) if extensions else ''
 
 
-def extract_boards_by_support_level(image_info, extensions_map=None, remove_extensions_map=None, blacklist=None, ignore_test_target=False):
+def extract_boards_by_support_level(image_info, extensions_map=None, remove_extensions_map=None, blacklist=None):
     """
     Extract and categorize boards by support level.
 
@@ -595,7 +595,6 @@ def extract_boards_by_support_level(image_info, extensions_map=None, remove_exte
         extensions_map: Optional extensions mapping
         remove_extensions_map: Optional remove extensions mapping
         blacklist: Optional set of board names to exclude
-        ignore_test_target: Keep branches that KERNEL_TEST_TARGET excludes
 
     Returns:
         - conf_wip_boards: Boards with conf or wip support level
@@ -649,9 +648,9 @@ def extract_boards_by_support_level(image_info, extensions_map=None, remove_exte
                 # Don't overwrite is_fast - keep the first entry's classification
                 # Desktop variants might have different BOARDFAMILY values
 
-    # Categorize by support level
-    conf_wip_boards = []
-    csc_tvb_boards = []
+    # One branch per board: current, else edge, vendor, legacy.
+    branch_rank = {'current': 0, 'edge': 1, 'vendor': 2, 'legacy': 3}
+    best = {}
 
     for key, data in board_data.items():
         # Get KERNEL_TEST_TARGET from the board's inventory
@@ -662,16 +661,26 @@ def extract_boards_by_support_level(image_info, extensions_map=None, remove_exte
         toplevel_vars = inventory.get('BOARD_TOP_LEVEL_VARS', {})
         kernel_test_target = toplevel_vars.get('KERNEL_TEST_TARGET', '')
 
-        if kernel_test_target and not ignore_test_target:
+        if kernel_test_target:
             # Parse KERNEL_TEST_TARGET - comma-separated list of branches
             allowed_branches = [b.strip() for b in kernel_test_target.split(',') if b.strip()]
             if data['branch'] not in allowed_branches:
                 continue
         else:
             # Filter branches: prefer current, vendor, and legacy
-            if data['branch'] not in ['current', 'vendor', 'legacy', 'edge']:
+            if data['branch'] not in branch_rank:
                 continue
 
+        rank = branch_rank.get(data['branch'], len(branch_rank))
+        board = data['board']
+        if board not in best or rank < best[board][0]:
+            best[board] = (rank, data)
+
+    # Categorize by support level
+    conf_wip_boards = []
+    csc_tvb_boards = []
+
+    for _, data in best.values():
         if data['support_level'] in ['conf', 'wip']:
             conf_wip_boards.append(data)
         elif data['support_level'] in ['csc', 'tvb']:
@@ -917,13 +926,12 @@ targets:
     return yaml
 
 
-def generate_stable_yaml(conf_wip_boards, manual_content="", hyprland_boards=None):
+def generate_stable_yaml(conf_wip_boards, manual_content=""):
     """
     Generate stable.yml with full set of images.
     For conf/wip boards only.
     Separates fast, slow, riscv64, and loongarch boards based on CPU performance.
     manual_content: Additional YAML to append inside the targets section
-    hyprland_boards: Boards for the Hyprland target (current, else edge; fast HDMI)
     """
     yaml = generate_yaml_header()
 
@@ -1100,16 +1108,10 @@ def generate_stable_yaml(conf_wip_boards, manual_content="", hyprland_boards=Non
             yaml += format_board_item(board_data, include_extensions=True) + '\n'
         yaml += '  # end of auto generated section\n\n'
 
-    # Hyprland list: fast HDMI boards, one image each. Current wins over
-    # edge. A board with neither gets no Hyprland image.
-    if hyprland_boards is None:
-        hyprland_boards = conf_wip_boards
-    hyprland_fast = {}
-    for b in hyprland_boards:
-        if b['is_fast'] is not True or b['branch'] not in ('current', 'edge'):
-            continue
-        if b['board'] not in hyprland_fast or b['branch'] == 'current':
-            hyprland_fast[b['board']] = b
+    # Hyprland list: fast HDMI boards on current or edge. The board's
+    # branch is used. A vendor or legacy board gets no Hyprland image.
+    hyprland_fast = {b['board']: b for b in conf_wip_boards
+                     if b['is_fast'] is True and b['branch'] in ('current', 'edge')}
     if hyprland_fast:
         yaml += '  stable-hyprland-fast-hdmi: &stable-hyprland-fast-hdmi\n'
         yaml += '  # auto generated section\n'
@@ -1321,7 +1323,7 @@ targets:
         if edge_fast:
             yaml += '      - *stable-edge-fast-hdmi\n'
 
-    # Debian forky Hyprland desktop (fast HDMI only), current kernel, else edge.
+    # Debian forky Hyprland desktop (fast HDMI only), current or edge boards.
     # configng hyprland.yaml ships only on forky, so
     # RELEASE is literal. Btrfs root, LUKS and a 2 GiB /boot as in the
     # UEFI Hyprland target.
@@ -2340,9 +2342,7 @@ def main():
     manual_stable = load_manual_overrides(str(stable_path))
     conf_wip_boards_stable, _ = extract_boards_by_support_level(image_info, extensions_map, remove_extensions_map, blacklist_stable)
     print(f"  stable: {len(conf_wip_boards_stable)} boards after blacklist", file=sys.stderr)
-    # Hyprland uses edge, also where KERNEL_TEST_TARGET leaves it out.
-    hyprland_boards, _ = extract_boards_by_support_level(image_info, extensions_map, remove_extensions_map, blacklist_stable, ignore_test_target=True)
-    stable_yaml = generate_stable_yaml(conf_wip_boards_stable, manual_stable, hyprland_boards)
+    stable_yaml = generate_stable_yaml(conf_wip_boards_stable, manual_stable)
     stable_path.write_text(resolve_release_tokens(stable_yaml, args.debian_standard, args.ubuntu_standard))
     print(f"  Written {stable_path}", file=sys.stderr)
 
