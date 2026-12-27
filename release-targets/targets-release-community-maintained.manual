@@ -30,6 +30,10 @@ minimal-stable-debian:
     BUILD_DESKTOP: "no"
   items:
     - { BOARD: oneplus-negroni, BRANCH: edge }
+    # The second kernel of these boards; the automatic lists have the first
+    - { BOARD: lckfb-taishanpi, BRANCH: vendor, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
+    - { BOARD: lckfb-taishanpi-3m, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
+    - { BOARD: lckfb-taishanpi-4m, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
 
 # Ubuntu cli
 cli-stable-ubuntu:
@@ -64,3 +68,21 @@ desktop-stable-debian-xfce:
     - { BOARD: aml-s9xx-box, BRANCH: current }
     - { BOARD: eltay-rm66, BRANCH: current }
     - { BOARD: orangepi4pro, BRANCH: vendor }
+
+# Ubuntu GNOME desktop, the second kernel of these boards
+desktop-stable-ubuntu-gnome:
+  enabled: yes
+  configs: [ armbian-community ]
+  pipeline:
+    gha: *armbian-gha
+  build-image: "yes"
+  vars:
+    RELEASE: UBUNTU
+    BUILD_MINIMAL: "no"
+    BUILD_DESKTOP: "yes"
+    DESKTOP_ENVIRONMENT: "gnome"
+    DESKTOP_TIER: "minimal"
+  items:
+    - { BOARD: lckfb-taishanpi, BRANCH: vendor, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
+    - { BOARD: lckfb-taishanpi-3m, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
+    - { BOARD: lckfb-taishanpi-4m, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
