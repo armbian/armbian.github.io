@@ -13,8 +13,6 @@ minimal-stable-debian-uefi:
     BUILD_MINIMAL: "yes"
     BUILD_DESKTOP: "no"
   items:
-    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "image-output-iso" }
-    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "image-output-iso" }
     - { BOARD: uefi-arm64, BRANCH: cloud, ENABLE_EXTENSIONS: "image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: cloud, ENABLE_EXTENSIONS: "image-output-iso" }
     - { BOARD: uefi-arm64, BRANCH: cloud, ENABLE_EXTENSIONS: "image-output-qcow2" }
@@ -22,7 +20,7 @@ minimal-stable-debian-uefi:
     - { BOARD: uefi-arm64, BRANCH: cloud, ENABLE_EXTENSIONS: "image-output-vhdx" }
     - { BOARD: uefi-x86, BRANCH: cloud, ENABLE_EXTENSIONS: "image-output-vhdx" }
     - { BOARD: radxa-dragon-q6a, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
-    - { BOARD: radxa-dragon-q8b, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
+    - { BOARD: radxa-dragon-q8b, BRANCH: current, ENABLE_EXTENSIONS: "ufs" }
     - { BOARD: radxa-nio-12l, BRANCH: edge, ENABLE_EXTENSIONS: "ufs" }
     - { BOARD: radxa-rock-4d, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,ufs" }
 
@@ -42,7 +40,6 @@ minimal-stable-debian-loong64-uefi:
     BUILD_DESKTOP: "no"
   items:
     - { BOARD: uefi-loong64, BRANCH: current, ENABLE_EXTENSIONS: "image-output-iso" }
-    - { BOARD: uefi-loong64, BRANCH: edge, ENABLE_EXTENSIONS: "image-output-iso" }
 
 # Ubuntu minimal with current kernel - UEFI only
 minimal-stable-ubuntu-current-uefi:
@@ -56,8 +53,6 @@ minimal-stable-ubuntu-current-uefi:
     BUILD_MINIMAL: "yes"
     BUILD_DESKTOP: "no"
   items:
-    - { BOARD: uefi-arm64, BRANCH: edge, ENABLE_EXTENSIONS: "image-output-iso" }
-    - { BOARD: uefi-x86, BRANCH: edge, ENABLE_EXTENSIONS: "image-output-iso" }
     - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: current, ENABLE_EXTENSIONS: "image-output-iso" }
     - { BOARD: uefi-arm64, BRANCH: cloud, ENABLE_EXTENSIONS: "image-output-iso" }
@@ -67,7 +62,7 @@ minimal-stable-ubuntu-current-uefi:
     - { BOARD: uefi-arm64, BRANCH: cloud, ENABLE_EXTENSIONS: "image-output-vhdx" }
     - { BOARD: uefi-x86, BRANCH: cloud, ENABLE_EXTENSIONS: "image-output-vhdx" }
     - { BOARD: radxa-dragon-q6a, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
-    - { BOARD: radxa-dragon-q8b, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
+    - { BOARD: radxa-dragon-q8b, BRANCH: current, ENABLE_EXTENSIONS: "ufs" }
     - { BOARD: radxa-nio-12l, BRANCH: edge, ENABLE_EXTENSIONS: "ufs" }
     - { BOARD: radxa-rock-4d, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,ufs" }
 
@@ -93,9 +88,9 @@ desktop-stable-ubuntu-gnome-uefi:
   items:
     - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
-    - { BOARD: thinkpad-x13s, BRANCH: edge }
+    - { BOARD: thinkpad-x13s, BRANCH: current }
     - { BOARD: radxa-dragon-q6a, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
-    - { BOARD: radxa-dragon-q8b, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
+    - { BOARD: radxa-dragon-q8b, BRANCH: current, ENABLE_EXTENSIONS: "ufs" }
     - { BOARD: radxa-nio-12l, BRANCH: edge, ENABLE_EXTENSIONS: "ufs" }
     - { BOARD: radxa-rock-4d, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,ufs" }
 
@@ -121,9 +116,9 @@ desktop-stable-ubuntu-cosmic-uefi:
   items:
     - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
-    - { BOARD: thinkpad-x13s, BRANCH: edge }
+    - { BOARD: thinkpad-x13s, BRANCH: current }
     - { BOARD: radxa-dragon-q6a, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
-    - { BOARD: radxa-dragon-q8b, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
+    - { BOARD: radxa-dragon-q8b, BRANCH: current, ENABLE_EXTENSIONS: "ufs" }
     - { BOARD: radxa-nio-12l, BRANCH: edge, ENABLE_EXTENSIONS: "ufs" }
     - { BOARD: radxa-rock-4d, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,ufs" }
 
@@ -149,9 +144,9 @@ desktop-stable-debian-cutefish-uefi:
   items:
     - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
-    - { BOARD: thinkpad-x13s, BRANCH: edge }
+    - { BOARD: thinkpad-x13s, BRANCH: current }
     - { BOARD: radxa-dragon-q6a, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
-    - { BOARD: radxa-dragon-q8b, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
+    - { BOARD: radxa-dragon-q8b, BRANCH: current, ENABLE_EXTENSIONS: "ufs" }
     - { BOARD: radxa-nio-12l, BRANCH: edge, ENABLE_EXTENSIONS: "ufs" }
     - { BOARD: radxa-rock-4d, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,ufs" }
 
@@ -177,9 +172,9 @@ desktop-stable-ubuntu-cinnamon-uefi:
   items:
     - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
-    - { BOARD: thinkpad-x13s, BRANCH: edge }
+    - { BOARD: thinkpad-x13s, BRANCH: current }
     - { BOARD: radxa-dragon-q6a, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
-    - { BOARD: radxa-dragon-q8b, BRANCH: vendor, ENABLE_EXTENSIONS: "ufs" }
+    - { BOARD: radxa-dragon-q8b, BRANCH: current, ENABLE_EXTENSIONS: "ufs" }
     - { BOARD: radxa-nio-12l, BRANCH: edge, ENABLE_EXTENSIONS: "ufs" }
     - { BOARD: radxa-rock-4d, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms,ufs" }
 
