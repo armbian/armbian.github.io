@@ -27,4 +27,4 @@
 ## Notes
 
 - Serial console: `UART3` (`0xff0d0000`, `115200n8`, `ttyS3`).
-- Recovery: Rockchip Maskrom mode with `rkdeveloptool` (requires opening the enclosure).
+- Recovery: follow Qidi's stock Q2 eMMC recovery guide on the [Qidi Wiki](https://wiki.qidi3d.com/en/Q2) (Rockchip Maskrom/LOADER mode via the internal USB-C port with `rkdeveloptool` or `RKDevTool`).
