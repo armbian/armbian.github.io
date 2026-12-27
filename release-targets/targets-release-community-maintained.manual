@@ -60,6 +60,12 @@ desktop-stable-debian-xfce:
     BUILD_DESKTOP: "yes"
     DESKTOP_ENVIRONMENT: "xfce"
     DESKTOP_TIER: "mid"
+    ROOTFS_TYPE: "btrfs"
+    BTRFS_COMPRESSION: "zstd"
+    BOOTSIZE: "2048"
+    CRYPTROOT_ENABLE: "yes"
+    CRYPTROOT_AUTOUNLOCK: "yes"
+    CRYPTROOT_SSH_UNLOCK: "no"
   items:
     - { BOARD: aml-s9xx-box, BRANCH: current }
     - { BOARD: eltay-rm66, BRANCH: current }
