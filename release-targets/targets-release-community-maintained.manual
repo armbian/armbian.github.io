@@ -14,8 +14,6 @@ cli-stable-debian:
     BUILD_DESKTOP: "no"
   items:
     - { BOARD: aml-s9xx-box, BRANCH: current }
-    - { BOARD: aml-s9xx-box, BRANCH: edge }
-    - { BOARD: eltay-rm66, BRANCH: vendor }
 
 # Debian minimal
 minimal-stable-debian:
@@ -44,7 +42,6 @@ cli-stable-ubuntu:
     BUILD_DESKTOP: "no"
   items:
     - { BOARD: aml-s9xx-box, BRANCH: current }
-    - { BOARD: aml-s9xx-box, BRANCH: edge }
     - { BOARD: orangepi4pro, BRANCH: vendor }
 
 # Debian XFCE desktop
