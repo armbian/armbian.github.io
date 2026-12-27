@@ -1238,6 +1238,12 @@ targets:
       BUILD_DESKTOP: "yes"
       DESKTOP_ENVIRONMENT: "xfce"
       DESKTOP_TIER: "mid"
+      ROOTFS_TYPE: "btrfs"
+      BTRFS_COMPRESSION: "zstd"
+      BOOTSIZE: "2048"
+      CRYPTROOT_ENABLE: "yes"
+      CRYPTROOT_AUTOUNLOCK: "yes"
+      CRYPTROOT_SSH_UNLOCK: "no"
     items:
       - *stable-current-slow-hdmi
 """
@@ -1262,6 +1268,12 @@ targets:
       BUILD_DESKTOP: "yes"
       DESKTOP_ENVIRONMENT: "gnome"
       DESKTOP_TIER: "mid"
+      ROOTFS_TYPE: "btrfs"
+      BTRFS_COMPRESSION: "zstd"
+      BOOTSIZE: "2048"
+      CRYPTROOT_ENABLE: "yes"
+      CRYPTROOT_AUTOUNLOCK: "yes"
+      CRYPTROOT_SSH_UNLOCK: "no"
     items:
 """
         if current_fast:
@@ -1295,6 +1307,12 @@ targets:
       BUILD_DESKTOP: "yes"
       DESKTOP_ENVIRONMENT: "kde-plasma"
       DESKTOP_TIER: "mid"
+      ROOTFS_TYPE: "btrfs"
+      BTRFS_COMPRESSION: "zstd"
+      BOOTSIZE: "2048"
+      CRYPTROOT_ENABLE: "yes"
+      CRYPTROOT_AUTOUNLOCK: "yes"
+      CRYPTROOT_SSH_UNLOCK: "no"
     items:
       - *stable-current-fast-hdmi
 """
@@ -1348,6 +1366,12 @@ targets:
       BUILD_DESKTOP: "yes"
       DESKTOP_ENVIRONMENT: "xfce"
       DESKTOP_TIER: "mid"
+      ROOTFS_TYPE: "btrfs"
+      BTRFS_COMPRESSION: "zstd"
+      BOOTSIZE: "2048"
+      CRYPTROOT_ENABLE: "yes"
+      CRYPTROOT_AUTOUNLOCK: "yes"
+      CRYPTROOT_SSH_UNLOCK: "no"
     items:
       - *stable-legacy-fast-hdmi
 """
@@ -1368,6 +1392,12 @@ targets:
       BUILD_DESKTOP: "yes"
       DESKTOP_ENVIRONMENT: "xfce"
       DESKTOP_TIER: "minimal"
+      ROOTFS_TYPE: "btrfs"
+      BTRFS_COMPRESSION: "zstd"
+      BOOTSIZE: "2048"
+      CRYPTROOT_ENABLE: "yes"
+      CRYPTROOT_AUTOUNLOCK: "yes"
+      CRYPTROOT_SSH_UNLOCK: "no"
     items:
 """
         if current_riscv64:
@@ -1402,6 +1432,12 @@ targets:
       BUILD_DESKTOP: "yes"
       DESKTOP_ENVIRONMENT: "bianbu"
       DESKTOP_TIER: "mid"
+      ROOTFS_TYPE: "btrfs"
+      BTRFS_COMPRESSION: "zstd"
+      BOOTSIZE: "2048"
+      CRYPTROOT_ENABLE: "yes"
+      CRYPTROOT_AUTOUNLOCK: "yes"
+      CRYPTROOT_SSH_UNLOCK: "no"
     items:
 """
         for b in sorted(k1_legacy, key=lambda x: x['board']):
