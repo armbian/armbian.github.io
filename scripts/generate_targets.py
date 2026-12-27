@@ -923,7 +923,7 @@ def generate_stable_yaml(conf_wip_boards, manual_content="", hyprland_boards=Non
     For conf/wip boards only.
     Separates fast, slow, riscv64, and loongarch boards based on CPU performance.
     manual_content: Additional YAML to append inside the targets section
-    hyprland_boards: Boards for the Hyprland target (edge, fast HDMI)
+    hyprland_boards: Boards for the Hyprland target (current, else edge; fast HDMI)
     """
     yaml = generate_yaml_header()
 
@@ -1100,12 +1100,16 @@ def generate_stable_yaml(conf_wip_boards, manual_content="", hyprland_boards=Non
             yaml += format_board_item(board_data, include_extensions=True) + '\n'
         yaml += '  # end of auto generated section\n\n'
 
-    # Hyprland list: fast HDMI boards with the edge kernel only. A board
-    # without edge gets no Hyprland image.
+    # Hyprland list: fast HDMI boards, one image each. Current wins over
+    # edge. A board with neither gets no Hyprland image.
     if hyprland_boards is None:
         hyprland_boards = conf_wip_boards
-    hyprland_fast = {b['board']: b for b in hyprland_boards
-                     if b['branch'] == 'edge' and b['is_fast'] is True}
+    hyprland_fast = {}
+    for b in hyprland_boards:
+        if b['is_fast'] is not True or b['branch'] not in ('current', 'edge'):
+            continue
+        if b['board'] not in hyprland_fast or b['branch'] == 'current':
+            hyprland_fast[b['board']] = b
     if hyprland_fast:
         yaml += '  stable-hyprland-fast-hdmi: &stable-hyprland-fast-hdmi\n'
         yaml += '  # auto generated section\n'
@@ -1299,7 +1303,7 @@ targets:
         if edge_fast:
             yaml += '      - *stable-edge-fast-hdmi\n'
 
-    # Debian forky Hyprland desktop (fast HDMI only), edge kernel only.
+    # Debian forky Hyprland desktop (fast HDMI only), current kernel, else edge.
     # configng hyprland.yaml ships only on forky, so
     # RELEASE is literal. Btrfs root, LUKS and a 2 GiB /boot as in the
     # UEFI Hyprland target.
