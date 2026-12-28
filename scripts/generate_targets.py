@@ -1243,9 +1243,6 @@ targets:
       ROOTFS_TYPE: "btrfs"
       BTRFS_COMPRESSION: "zstd"
       BOOTSIZE: "2048"
-      CRYPTROOT_ENABLE: "yes"
-      CRYPTROOT_AUTOUNLOCK: "yes"
-      CRYPTROOT_SSH_UNLOCK: "no"
     items:
       - *stable-current-slow-hdmi
 """
@@ -1397,9 +1394,6 @@ targets:
       ROOTFS_TYPE: "btrfs"
       BTRFS_COMPRESSION: "zstd"
       BOOTSIZE: "2048"
-      CRYPTROOT_ENABLE: "yes"
-      CRYPTROOT_AUTOUNLOCK: "yes"
-      CRYPTROOT_SSH_UNLOCK: "no"
     items:
 """
         if current_riscv64:
@@ -1437,9 +1431,6 @@ targets:
       ROOTFS_TYPE: "btrfs"
       BTRFS_COMPRESSION: "zstd"
       BOOTSIZE: "2048"
-      CRYPTROOT_ENABLE: "yes"
-      CRYPTROOT_AUTOUNLOCK: "yes"
-      CRYPTROOT_SSH_UNLOCK: "no"
     items:
 """
         for b in sorted(k1_legacy, key=lambda x: x['board']):
@@ -1911,9 +1902,6 @@ targets:
       ROOTFS_TYPE: "btrfs"
       BTRFS_COMPRESSION: "zstd"
       BOOTSIZE: "2048"
-      CRYPTROOT_ENABLE: "yes"
-      CRYPTROOT_AUTOUNLOCK: "yes"
-      CRYPTROOT_SSH_UNLOCK: "no"
     items:
 """
         if current_slow:
@@ -1942,9 +1930,6 @@ targets:
       ROOTFS_TYPE: "btrfs"
       BTRFS_COMPRESSION: "zstd"
       BOOTSIZE: "2048"
-      CRYPTROOT_ENABLE: "yes"
-      CRYPTROOT_AUTOUNLOCK: "yes"
-      CRYPTROOT_SSH_UNLOCK: "no"
     items:
 """
         if current_riscv64:
@@ -1975,9 +1960,6 @@ targets:
       ROOTFS_TYPE: "btrfs"
       BTRFS_COMPRESSION: "zstd"
       BOOTSIZE: "2048"
-      CRYPTROOT_ENABLE: "yes"
-      CRYPTROOT_AUTOUNLOCK: "yes"
-      CRYPTROOT_SSH_UNLOCK: "no"
     items:
 """
         for b in sorted(k1_legacy, key=lambda x: x['board']):
