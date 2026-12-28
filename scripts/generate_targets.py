@@ -1240,9 +1240,6 @@ targets:
       BUILD_DESKTOP: "yes"
       DESKTOP_ENVIRONMENT: "xfce"
       DESKTOP_TIER: "mid"
-      ROOTFS_TYPE: "btrfs"
-      BTRFS_COMPRESSION: "zstd"
-      BOOTSIZE: "2048"
     items:
       - *stable-current-slow-hdmi
 """
@@ -1391,9 +1388,6 @@ targets:
       BUILD_DESKTOP: "yes"
       DESKTOP_ENVIRONMENT: "xfce"
       DESKTOP_TIER: "minimal"
-      ROOTFS_TYPE: "btrfs"
-      BTRFS_COMPRESSION: "zstd"
-      BOOTSIZE: "2048"
     items:
 """
         if current_riscv64:
@@ -1428,9 +1422,6 @@ targets:
       BUILD_DESKTOP: "yes"
       DESKTOP_ENVIRONMENT: "bianbu"
       DESKTOP_TIER: "mid"
-      ROOTFS_TYPE: "btrfs"
-      BTRFS_COMPRESSION: "zstd"
-      BOOTSIZE: "2048"
     items:
 """
         for b in sorted(k1_legacy, key=lambda x: x['board']):
@@ -1899,9 +1890,6 @@ targets:
       BUILD_DESKTOP: "yes"
       DESKTOP_ENVIRONMENT: "xfce"
       DESKTOP_TIER: "minimal"
-      ROOTFS_TYPE: "btrfs"
-      BTRFS_COMPRESSION: "zstd"
-      BOOTSIZE: "2048"
     items:
 """
         if current_slow:
@@ -1927,9 +1915,6 @@ targets:
       BUILD_DESKTOP: "yes"
       DESKTOP_ENVIRONMENT: "xfce"
       DESKTOP_TIER: "minimal"
-      ROOTFS_TYPE: "btrfs"
-      BTRFS_COMPRESSION: "zstd"
-      BOOTSIZE: "2048"
     items:
 """
         if current_riscv64:
@@ -1957,9 +1942,6 @@ targets:
       BUILD_DESKTOP: "yes"
       DESKTOP_ENVIRONMENT: "bianbu"
       DESKTOP_TIER: "mid"
-      ROOTFS_TYPE: "btrfs"
-      BTRFS_COMPRESSION: "zstd"
-      BOOTSIZE: "2048"
     items:
 """
         for b in sorted(k1_legacy, key=lambda x: x['board']):
