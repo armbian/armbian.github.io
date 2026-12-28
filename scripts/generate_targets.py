@@ -439,6 +439,8 @@ def is_fast_hardware(entry):
     """
     Determine if board is fast/slow/riscv64/loongarch/headless based on ARCH.
     - First check BOARD_HAS_VIDEO: if false, return None (headless)
+    - BUILD_DESKTOP_IMAGES="no" in the board config: return None too.
+      The board has video, but release builds skip the desktop images.
     - For boards with video: check architecture
     - arm/armhf (32-bit): slow hardware
     - BOARDFAMILY sun50iw*/sun55iw* (Allwinner H3/H5/H6): slow hardware
@@ -471,6 +473,10 @@ def is_fast_hardware(entry):
 
     # Headless boards don't go into fast/slow/riscv64/loongarch categories
     if not has_video:
+        return None
+
+    # Board-level opt-out: no desktop images, minimal only.
+    if isinstance(toplevel_vars, dict) and toplevel_vars.get('BUILD_DESKTOP_IMAGES', '') == 'no':
         return None
 
     out = entry.get('out', {})

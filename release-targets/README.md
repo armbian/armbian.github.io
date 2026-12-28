@@ -56,7 +56,7 @@ The exact codename each `RELEASE:` line resolves to depends on which `--<distro>
 
 - **Fast HDMI** — `arm64`, `x86` boards with video. Get `gnome_desktop` recommendation, automatic `v4l2loopback-dkms` extension.
 - **Slow HDMI** — `arm` (32-bit) boards with video. Get `xfce_desktop` recommendation.
-- **Headless** — `BOARD_HAS_VIDEO: false`. Get `minimal` (CLI) recommendation.
+- **Headless** — `BOARD_HAS_VIDEO: false`, or `BUILD_DESKTOP_IMAGES="no"` in the board config (the board has video, but gets no desktop images). Get `minimal` (CLI) recommendation.
 - **RISC-V** — `riscv64`. Separate category, single XFCE desktop pattern (with the SpacemiT K1 family overridden to Bianbu via `exposed.map.overrides.yaml`).
 - **LoongArch** — `loongarch64`. Separate category, currently Debian-minimal only (no Ubuntu image).
 
