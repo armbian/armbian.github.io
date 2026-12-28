@@ -1267,9 +1267,6 @@ targets:
       ROOTFS_TYPE: "btrfs"
       BTRFS_COMPRESSION: "zstd"
       BOOTSIZE: "2048"
-      CRYPTROOT_ENABLE: "yes"
-      CRYPTROOT_AUTOUNLOCK: "yes"
-      CRYPTROOT_SSH_UNLOCK: "no"
     items:
 """
         if current_fast:
@@ -1306,9 +1303,6 @@ targets:
       ROOTFS_TYPE: "btrfs"
       BTRFS_COMPRESSION: "zstd"
       BOOTSIZE: "2048"
-      CRYPTROOT_ENABLE: "yes"
-      CRYPTROOT_AUTOUNLOCK: "yes"
-      CRYPTROOT_SSH_UNLOCK: "no"
     items:
       - *stable-current-fast-hdmi
 """
@@ -1319,7 +1313,7 @@ targets:
 
     # Debian forky Hyprland desktop (fast HDMI only), current or edge boards.
     # configng hyprland.yaml ships only on forky, so
-    # RELEASE is literal. Btrfs root, LUKS and a 2 GiB /boot as in the
+    # RELEASE is literal. Btrfs root and a 2 GiB /boot as in the
     # UEFI Hyprland target.
     if hyprland_fast:
         yaml += """
@@ -1339,9 +1333,6 @@ targets:
       ROOTFS_TYPE: "btrfs"
       BTRFS_COMPRESSION: "zstd"
       BOOTSIZE: "2048"
-      CRYPTROOT_ENABLE: "yes"
-      CRYPTROOT_AUTOUNLOCK: "yes"
-      CRYPTROOT_SSH_UNLOCK: "no"
     items:
       - *stable-hyprland-fast-hdmi
 """
@@ -1365,9 +1356,6 @@ targets:
       ROOTFS_TYPE: "btrfs"
       BTRFS_COMPRESSION: "zstd"
       BOOTSIZE: "2048"
-      CRYPTROOT_ENABLE: "yes"
-      CRYPTROOT_AUTOUNLOCK: "yes"
-      CRYPTROOT_SSH_UNLOCK: "no"
     items:
       - *stable-legacy-fast-hdmi
 """
@@ -1830,9 +1818,6 @@ targets:
       ROOTFS_TYPE: "btrfs"
       BTRFS_COMPRESSION: "zstd"
       BOOTSIZE: "2048"
-      CRYPTROOT_ENABLE: "yes"
-      CRYPTROOT_AUTOUNLOCK: "yes"
-      CRYPTROOT_SSH_UNLOCK: "no"
     items:
       - *community-current-fast-hdmi
 """
@@ -1863,9 +1848,6 @@ targets:
       ROOTFS_TYPE: "btrfs"
       BTRFS_COMPRESSION: "zstd"
       BOOTSIZE: "2048"
-      CRYPTROOT_ENABLE: "yes"
-      CRYPTROOT_AUTOUNLOCK: "yes"
-      CRYPTROOT_SSH_UNLOCK: "no"
     items:
       - *community-current-fast-hdmi
 """

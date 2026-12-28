@@ -82,9 +82,6 @@ desktop-stable-ubuntu-gnome-uefi:
     ROOTFS_TYPE: "btrfs"
     BTRFS_COMPRESSION: "zstd"
     BOOTSIZE: "2048"
-    CRYPTROOT_ENABLE: "yes"
-    CRYPTROOT_AUTOUNLOCK: "yes"
-    CRYPTROOT_SSH_UNLOCK: "no"
   items:
     - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
@@ -110,9 +107,6 @@ desktop-stable-ubuntu-cosmic-uefi:
     ROOTFS_TYPE: "btrfs"
     BTRFS_COMPRESSION: "zstd"
     BOOTSIZE: "2048"
-    CRYPTROOT_ENABLE: "yes"
-    CRYPTROOT_AUTOUNLOCK: "yes"
-    CRYPTROOT_SSH_UNLOCK: "no"
   items:
     - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
@@ -138,9 +132,6 @@ desktop-stable-debian-cutefish-uefi:
     ROOTFS_TYPE: "btrfs"
     BTRFS_COMPRESSION: "zstd"
     BOOTSIZE: "2048"
-    CRYPTROOT_ENABLE: "yes"
-    CRYPTROOT_AUTOUNLOCK: "yes"
-    CRYPTROOT_SSH_UNLOCK: "no"
   items:
     - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
@@ -166,9 +157,6 @@ desktop-stable-ubuntu-cinnamon-uefi:
     ROOTFS_TYPE: "btrfs"
     BTRFS_COMPRESSION: "zstd"
     BOOTSIZE: "2048"
-    CRYPTROOT_ENABLE: "yes"
-    CRYPTROOT_AUTOUNLOCK: "yes"
-    CRYPTROOT_SSH_UNLOCK: "no"
   items:
     - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
@@ -194,9 +182,6 @@ desktop-stable-ubuntu-kde-plasma-uefi:
     ROOTFS_TYPE: "btrfs"
     BTRFS_COMPRESSION: "zstd"
     BOOTSIZE: "2048"
-    CRYPTROOT_ENABLE: "yes"
-    CRYPTROOT_AUTOUNLOCK: "yes"
-    CRYPTROOT_SSH_UNLOCK: "no"
   items:
     - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
@@ -217,9 +202,6 @@ desktop-stable-ubuntu-mate-uefi:
     ROOTFS_TYPE: "btrfs"
     BTRFS_COMPRESSION: "zstd"
     BOOTSIZE: "2048"
-    CRYPTROOT_ENABLE: "yes"
-    CRYPTROOT_AUTOUNLOCK: "yes"
-    CRYPTROOT_SSH_UNLOCK: "no"
   items:
     - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
@@ -240,9 +222,6 @@ desktop-stable-ubuntu-xfce-uefi:
     ROOTFS_TYPE: "btrfs"
     BTRFS_COMPRESSION: "zstd"
     BOOTSIZE: "2048"
-    CRYPTROOT_ENABLE: "yes"
-    CRYPTROOT_AUTOUNLOCK: "yes"
-    CRYPTROOT_SSH_UNLOCK: "no"
   items:
     - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
@@ -263,9 +242,6 @@ desktop-stable-ubuntu-i3-wm-uefi:
     ROOTFS_TYPE: "btrfs"
     BTRFS_COMPRESSION: "zstd"
     BOOTSIZE: "2048"
-    CRYPTROOT_ENABLE: "yes"
-    CRYPTROOT_AUTOUNLOCK: "yes"
-    CRYPTROOT_SSH_UNLOCK: "no"
   items:
     - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
     - { BOARD: uefi-x86, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms,nvidia,image-output-iso" }
@@ -301,8 +277,5 @@ desktop-ubuntu-gnome-gb10-uefi:
     ROOTFS_TYPE: "btrfs"
     BTRFS_COMPRESSION: "zstd"
     BOOTSIZE: "2048"
-    CRYPTROOT_ENABLE: "yes"
-    CRYPTROOT_AUTOUNLOCK: "yes"
-    CRYPTROOT_SSH_UNLOCK: "no"
   items:
     - { BOARD: uefi-arm64, BRANCH: current, ENABLE_EXTENSIONS: "nvidia-gb10,image-output-iso" }
