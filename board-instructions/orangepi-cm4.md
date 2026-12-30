@@ -1,3 +1,7 @@
+## Hardware revision
+
+The board configuration has been tested on the Orange Pi CM4 V1.3.1.
+
 ## Internal storage
 
 The board can boot Armbian from microSD or the onboard eMMC.
