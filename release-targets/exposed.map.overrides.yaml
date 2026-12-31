@@ -70,19 +70,17 @@ overrides:
       branch: current
 
   - boards: [uefi-x86, uefi-arm64]
-    # Generic UEFI x86_64 / aarch64 images: expose the GNOME desktop
-    # built against the edge kernel.
-    #   - uefi-x86 defaults to gnome_desktop already (amd64=fast+video),
-    #     so this entry's effective change is branch current → edge.
+    # Generic UEFI x86_64 / aarch64 images: expose the GNOME desktop.
+    # CI builds the UEFI GNOME images only on the current branch.
+    #   - uefi-x86 defaults to gnome_desktop already (amd64=fast+video).
     #   - uefi-arm64 defaults to xfce_desktop (arm64=slow+video), so
-    #     this entry switches both the suffix AND the branch — we
-    #     want GNOME exposed for arm64 UEFI, not XFCE.
-    # The edge GNOME ISO has an encrypted root: its name has "-crypt".
-    # The optional group also matches the older images without it.
+    #     this entry switches the suffix to GNOME.
+    # An encrypted-root GNOME ISO has "-crypt" in its name. The
+    # optional group matches images with and without it.
     # Release stays at the standard Ubuntu codename (resolute) via
     # field-level fall-through.
     desktop:
-      branch: edge
+      branch: current
       suffix: gnome(-crypt)?_desktop
 
   - boards: [beaglebadge]
