@@ -55,3 +55,36 @@ apps-kali-iso:
   items:
     - { BOARD: uefi-arm64, BRANCH: current }
     - { BOARD: uefi-x86, BRANCH: current }
+
+# Community boards are not in the auto section. The TaishanPi 4M on edge: it has
+# no current branch.
+
+# Home Assistant - TaishanPi 4M
+apps-ha-community:
+  enabled: yes
+  configs: [ armbian-apps ]
+  pipeline:
+    gha: *armbian-gha
+  build-image: "yes"
+  vars:
+    RELEASE: DEBIAN
+    BUILD_MINIMAL: "no"
+    BUILD_DESKTOP: "no"
+    ENABLE_EXTENSIONS: "applications-ha"
+  items:
+    - { BOARD: lckfb-taishanpi-4m, BRANCH: edge }
+
+# OpenMediaVault - TaishanPi 4M
+apps-omv-community:
+  enabled: yes
+  configs: [ armbian-apps ]
+  pipeline:
+    gha: *armbian-gha
+  build-image: "yes"
+  vars:
+    RELEASE: DEBIAN
+    BUILD_MINIMAL: "yes"
+    BUILD_DESKTOP: "no"
+    ENABLE_EXTENSIONS: "applications-omv"
+  items:
+    - { BOARD: lckfb-taishanpi-4m, BRANCH: edge }
