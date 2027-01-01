@@ -650,6 +650,17 @@ jobs:
             sudo rm -f "${INPUT_DIR}/.stable-ingested"
             TARGET="stable/"
           fi
+          # New base-files wait in storage: publish as for stable/. The stable BSP
+          # packages depend on base-files of their own version.
+          if [ "$REPO_NAME" = "debs" ] && [ "$TARGET" != "stable/" ]; then
+            NEW_BASE_FILES=$(comm -23 \
+              <(find "$INPUT_DIR" -type f -name 'base-files_*.deb' -printf '%f\n' 2>/dev/null | sort -u) \
+              <(find "$OUTPUT_DIR/public/pool" -type f -name 'base-files_*.deb' -printf '%f\n' 2>/dev/null | sort -u) | wc -l)
+            if [ "$NEW_BASE_FILES" -gt 0 ]; then
+              echo "::notice::${NEW_BASE_FILES} new base-files package(s): publishing stable" | tee -a "$GITHUB_STEP_SUMMARY"
+              TARGET="stable/"
+            fi
+          fi
           if [ "$REPO_NAME" = "debs" ] && [ "${INTERVAL_DAYS:-0}" -gt 0 ] && [ "$TARGET" != "stable/" ]; then
             LAST=$(find "$OUTPUT_DIR/public/dists" -maxdepth 2 -name InRelease -printf '%T@\n' 2>/dev/null | sort -n | tail -1)
             if [ -n "$LAST" ]; then
