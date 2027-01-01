@@ -105,6 +105,28 @@ desktop-stable-ubuntu-xfce:
   items:
     - { BOARD: lckfb-taishanpi, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
 
+# Debian forky Plasma Mobile, for the touch screens of these boards
+# (Plasma Mobile is defined for forky only)
+desktop-stable-debian-plasma-mobile:
+  enabled: yes
+  configs: [ armbian-community ]
+  pipeline:
+    gha: *armbian-gha
+  build-image: "yes"
+  vars:
+    RELEASE: forky
+    BUILD_MINIMAL: "no"
+    BUILD_DESKTOP: "yes"
+    DESKTOP_ENVIRONMENT: "plasma-mobile"
+    DESKTOP_TIER: "minimal"
+    ROOTFS_TYPE: "btrfs"
+    BTRFS_COMPRESSION: "zstd"
+    BOOTSIZE: "2048"
+  items:
+    - { BOARD: lckfb-taishanpi, BRANCH: current, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
+    - { BOARD: lckfb-taishanpi-3m, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
+    - { BOARD: lckfb-taishanpi-4m, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
+
 # Ubuntu GNOME desktop, the second kernel of these boards
 desktop-stable-ubuntu-gnome:
   enabled: yes
