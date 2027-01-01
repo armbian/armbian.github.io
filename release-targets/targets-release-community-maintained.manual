@@ -33,6 +33,22 @@ minimal-stable-debian:
     - { BOARD: lckfb-taishanpi-3m, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
     - { BOARD: lckfb-taishanpi-4m, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
 
+# Ubuntu minimal, the second kernel of these boards
+minimal-stable-ubuntu:
+  enabled: yes
+  configs: [ armbian-community ]
+  pipeline:
+    gha: *armbian-gha
+  build-image: "yes"
+  vars:
+    RELEASE: UBUNTU
+    BUILD_MINIMAL: "yes"
+    BUILD_DESKTOP: "no"
+  items:
+    - { BOARD: lckfb-taishanpi, BRANCH: vendor, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
+    - { BOARD: lckfb-taishanpi-3m, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
+    - { BOARD: lckfb-taishanpi-4m, BRANCH: edge, ENABLE_EXTENSIONS: "v4l2loopback-dkms" }
+
 # Ubuntu cli
 cli-stable-ubuntu:
   enabled: yes
