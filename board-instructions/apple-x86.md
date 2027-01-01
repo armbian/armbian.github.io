@@ -2,7 +2,9 @@
 
 This image is for Intel Macs with the Apple T2 chip (2018 to 2020), such as the MacBook Pro 16-inch 2019. It boots from a USB drive and leaves the internal disk alone.
 
-Allow the Mac to boot Linux from USB:
+Older Intel Macs, without the T2 chip, should also boot, but are not tested. Nvidia and older AMD (Radeon) graphics have no driver in this image.
+
+On a Mac with the T2 chip, allow it to boot Linux from USB:
 
 1. Hold **Command-R** at power on to start macOS Recovery.
 2. Open **Utilities** > **Startup Security Utility**.
